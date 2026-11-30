@@ -1,6 +1,6 @@
 # Production video workflow
 
-The repository now has a production workflow at `.github/workflows/render-project.yml`.
+Production rendering is integrated into `.github/workflows/unified-engine-ci.yml`, so it works on the existing development branch without requiring a separate workflow to be merged first.
 
 ## One video = one project folder
 
@@ -25,15 +25,15 @@ See `examples/browser-short.json` for the complete schema. The audio file must b
 
 ## Automatic production
 
-When project files are pushed to `main` or `integration/unified-motion-engine`, the workflow finds each `projects/**/project.json`, renders it, and uploads MP4, SRT and validation report files as one GitHub Actions artifact.
+When project files are pushed to `main` or `integration/unified-motion-engine`, the existing CI workflow detects every `projects/**/project.json`, renders each project, and uploads MP4, SRT and validation report files as one GitHub Actions artifact. The workflow is already active on the development branch.
 
 ## Manual production
 
 In GitHub:
 1. Open the repository's **Actions** tab.
-2. Select **Render Production Video**.
-3. Choose **Run workflow** and the branch containing your project.
-4. Enter the project path, for example `projects/episode-001/project.json`.
+2. Select **Unified Engine CI**.
+3. Choose **Run workflow** on the branch containing the project.
+4. Run it; all existing project folders are rendered.
 5. Open the completed run and download its `production-videos` artifact.
 
 A successful render produces:
