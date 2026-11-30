@@ -220,8 +220,8 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
   const report = {
     projectId:plan.projectId,output:outputPath,subtitles:subtitlePath,
     width,height,fps:fpsValue,durationSeconds:duration,
-    videoCodec:video.codec_name,audioCodec:audio.codec_name,
-    frameCount,validated:true
+    videoCodec:video.codec_name,audioCodec:audio.codec_name,sizeBytes:outputStats.size,
+    frameCount,subtitlesBurnedIn:true,validated:true
   };
   await writeFile(reportPath,JSON.stringify(report,null,2)+"\n","utf8");
   return report;
