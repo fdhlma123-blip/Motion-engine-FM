@@ -30,7 +30,7 @@ function srtTime(ms: number): string {
 export function createSrt(cues: Project["cues"]): string {
   return [...cues].sort((a, b) => a.startMs - b.startMs)
     .map((cue, index) => String(index + 1) + "\n" + srtTime(cue.startMs) + " --> " +
-      srtTime(cue.endMs) + "\n" + cue.text + "\n").join("\n");
+      srtTime(cue.endMs) + "\n" + subtitleLines(cue.text, 36).join("\n") + "\n").join("\n");
 }
 
 const MOTIFS: Record<PlannedScene["visual"], string> = {
@@ -153,11 +153,6 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
   const fps = plan.format.fps;
   const frameCount = Math.ceil(plan.durationMs * fps / 1000);
   const durationSeconds = plan.durationMs / 1000;
-  const fontsDir = process.env.MOTION_FONTS_DIR ?? "/usr/share/fonts/truetype/noto";
-  const srtFilterPath = subtitlePath.replaceAll("\\", "\\\\").replaceAll(":", "\\:").replaceAll("'", "\\'");
-  const fontFilter = existsSync(fontsDir) ? ":fontsdir=" + fontsDir : "";
-  const subtitleFilter = "subtitles=" + srtFilterPath + fontFilter +
-    ":force_style=FontName=Noto Sans Arabic\\,FontSize=32\\,Outline=2\\,Shadow=1\\,Alignment=2\\,MarginV=150";
   const args = [
     "-y","-hide_banner","-loglevel","error",
     "-f","image2pipe","-vcodec","mjpeg","-framerate",String(fps),"-i","pipe:0",
