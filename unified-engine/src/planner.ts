@@ -25,8 +25,9 @@ export function createPlan(project: Project) {
   assert(Array.isArray(project.scenes) && project.scenes.length > 0, "Project has no scenes");
   assert(project.output && typeof project.output.file === "string" && project.output.file.trim(),
     "Output file is required");
-  assert(!project.output.file.startsWith("/") && !/^[a-z]:[\\\\/]/i.test(project.output.file) &&
-    !project.output.file.split(/[\\\\/]/).includes(".."), "Output file must stay within the project directory");
+  const normalizedOutput = project.output.file.replaceAll("\\", "/");
+  assert(!normalizedOutput.startsWith("/") && !/^[a-z]:/i.test(normalizedOutput) &&
+    !normalizedOutput.split("/").includes(".."), "Output file must stay within the project directory");
   assert(project.output.file.toLowerCase().endsWith(".mp4"), "Output file must use the .mp4 extension");
 
   const cues = new Map<string, Project["cues"][number]>();
