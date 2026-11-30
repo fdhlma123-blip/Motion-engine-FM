@@ -16,6 +16,8 @@ test("builds a vertical Arabic motion explainer page with scene visuals", async 
   assert.match(html, /"diagram"/);
   assert.match(html, /id="subtitle"/);
   assert.ok(html.includes("const cue = DATA.cues.find"));
+  assert.ok(html.includes("getTotalLength"));
+  assert.ok(html.includes("strokeDashoffset"));
 });
 
 test("creates cue-synchronized Arabic SRT", async () => {
