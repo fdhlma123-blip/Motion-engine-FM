@@ -28,7 +28,7 @@ Requires Node.js 22.19 or newer.
 ```bash
 npm install
 npm run check
-npm run scaffold -- examples/arabic-short.json ../generated/arabic-short
+npm run scaffold -- examples/arabic-short.json ../generated/arabic-short --with-ffmpeg-exporter
 ```
 
 See [docs/INTEGRATION.md](docs/INTEGRATION.md) for adapter boundaries and licensing notes.
