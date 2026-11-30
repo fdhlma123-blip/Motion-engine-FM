@@ -15,6 +15,8 @@ test("generates a Motion Canvas scene per planned scene and synchronized SRT", a
   assert.ok(files["src/scenes/02-learning.tsx"]);
   assert.ok(files["src/scenes/03-result.tsx"]);
   assert.match(files["src/project.ts"]!, /audio: "assets\/voice.wav"/);
+  assert.match(files["src/project.ts"]!, /name: "arabic-short-001"/);
+  assert.match(files["vite.config.ts"]!, /output:"out"/);
   assert.match(files["subtitles.srt"]!, /00:00:03,000 --> 00:00:07,000/);
   assert.match(files["src/scenes/01-intro.tsx"]!, /كيف يستطيع الذكاء الاصطناعي/);
   assert.match(files["src/scenes/01-intro.tsx"]!, /textDirection={"rtl"}/);
