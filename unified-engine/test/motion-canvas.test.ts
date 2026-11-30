@@ -18,6 +18,8 @@ test("generates a Motion Canvas scene per planned scene and synchronized SRT", a
   assert.match(files["subtitles.srt"]!, /00:00:03,000 --> 00:00:07,000/);
   assert.match(files["src/scenes/01-intro.tsx"]!, /كيف يستطيع الذكاء الاصطناعي/);
   assert.match(files["src/scenes/01-intro.tsx"]!, /textDirection={"rtl"}/);
+  assert.match(files["src/scenes/01-intro.tsx"]!, /waitFor\(2\.400\)/);
+  assert.match(files["src/scenes/02-learning.tsx"]!, /Circle/);
 });
 
 test("preserves narration duration gaps with blank timeline scenes", async () => {
