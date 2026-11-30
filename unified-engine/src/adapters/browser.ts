@@ -43,6 +43,8 @@ const MOTIFS: Record<PlannedScene["visual"], string> = {
 };
 
 export function buildBrowserHtml(project: Project, plan: BrowserRenderPlan): string {
+  const unsupported = plan.scenes.find(scene => scene.resolvedRenderer !== "browser");
+  if (unsupported) throw new Error("Browser renderer does not validate renderer " + unsupported.resolvedRenderer + " for scene " + unsupported.id);
   const payload = JSON.stringify({
     scenes: plan.scenes,
     cues: project.cues,
