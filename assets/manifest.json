@@ -1,1 +1,36 @@
-{"$schema":"./manifest.schema.json","version":1,"assets":[]}
+{
+  "$schema": "./manifest.schema.json",
+  "version": 1,
+  "assets": [
+    {
+      "id": "font-noto-naskh-arabic",
+      "path": "assets/fonts/NotoNaskhArabic[wght].ttf",
+      "kind": "font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/notonaskharabic",
+      "license": "OFL-1.1",
+      "commercial_use": true,
+      "attribution_required": false,
+      "notes": "Variable Arabic font. License verified from upstream Google Fonts metadata; binary must be vendored and checksum-pinned before production."
+    },
+    {
+      "id": "font-cairo",
+      "path": "assets/fonts/Cairo[wght].ttf",
+      "kind": "font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/cairo",
+      "license": "OFL-1.1",
+      "commercial_use": true,
+      "attribution_required": false,
+      "notes": "Variable Arabic/Latin font. Upstream metadata identifies OFL license."
+    },
+    {
+      "id": "font-inter",
+      "path": "assets/fonts/Inter[opsz,wght].ttf",
+      "kind": "font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/inter",
+      "license": "OFL-1.1",
+      "commercial_use": true,
+      "attribution_required": false,
+      "notes": "Variable Latin font. Upstream metadata identifies OFL license."
+    }
+  ]
+}
