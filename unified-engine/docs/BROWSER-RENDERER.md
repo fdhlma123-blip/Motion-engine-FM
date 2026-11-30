@@ -36,7 +36,7 @@ Set each scene's renderer to `browser`. The narration file and output file are r
 }
 ```
 
-The project must include a real narration audio file at the declared path. Set `durationMs` to the intended video duration and ensure the cue timings align with the narration. Subtitles are painted in Chromium at their cue start/end times, while the matching SRT is also saved as a sidecar. The renderer pads a short audio tail with silence and trims to the planned duration.
+The project must include a real narration audio file at the declared path. Set `durationMs` to the intended video duration and ensure the cue timings align with the narration. Subtitles are painted in Chromium at their cue start/end times, while the matching SRT is also saved as a sidecar. Before rendering, FFprobe checks that the narration contains an audio stream and that its duration matches the project duration within one second. A short difference is padded or trimmed; a larger mismatch fails early so the final video does not silently cut off speech or contain a long blank tail.
 
 ## Render
 
