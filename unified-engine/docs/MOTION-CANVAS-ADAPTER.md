@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Open the Motion Canvas editor's Export panel and choose the FFmpeg video exporter. The generated project writes video files to its `output/` directory. Review the exporter GPLv3 terms before redistributing the generated project, build environment or exporter-based tooling. The unified engine core and Motion Canvas core/2D packages remain separate from this optional exporter.
+Open the Motion Canvas editor's Export panel and choose the FFmpeg video exporter. The generated Vite exporter uses the output directory and base filename from `output.file` in the project JSON (the sample uses `out/arabic-short-001.mp4`). Review the exporter GPLv3 terms before redistributing the generated project, build environment or exporter-based tooling. The unified engine core and Motion Canvas core/2D packages remain separate from this optional exporter.
 
 Set the generated Motion Canvas project's resolution and frame rate in project settings to match the input JSON (for example, 1080x1920 at 30 fps). Install or bundle a licensed Arabic font such as Noto Sans Arabic on the rendering host.
 
