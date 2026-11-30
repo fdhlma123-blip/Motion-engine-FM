@@ -70,7 +70,7 @@ body{font-family:"Noto Sans Arabic","Noto Naskh Arabic",sans-serif;color:#f8fafc
 #scene-label{position:absolute;top:118px;left:65px;right:65px;text-align:center;color:#7dd3fc;font-size:28px;font-weight:700}
 #heading{position:absolute;top:250px;left:70px;right:70px;margin:0;text-align:center;font-size:76px;line-height:1.45;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}
 #motif{position:absolute;left:90px;right:90px;top:650px;height:430px;display:flex;align-items:center;justify-content:center}
-#motif svg{width:100%;height:100%;overflow:visible}
+#motif svg{width:100%;height:100%;overflow:visible}#motif circle,#motif rect,#motif path{transition:none;transform-box:fill-box;transform-origin:center}
 #bottom-line{position:absolute;left:210px;right:210px;bottom:120px;height:8px;border-radius:8px;background:linear-gradient(90deg,#38bdf8,#34d399,#a78bfa);opacity:.8}
 #subtitle{position:absolute;left:90px;right:90px;bottom:120px;min-height:92px;padding:20px 30px;border:1px solid rgba(148,163,184,.28);border-radius:26px;background:rgba(3,8,18,.88);color:#fff;text-align:center;font-size:38px;line-height:1.55;font-weight:700;text-shadow:0 3px 12px rgba(0,0,0,.8);opacity:0;display:flex;align-items:center;justify-content:center}
 </style>
@@ -92,18 +92,35 @@ const subtitle = document.getElementById("subtitle");
 window.__renderAt = (timeMs) => {
   const cue = DATA.cues.find(item => timeMs >= item.startMs && timeMs < item.endMs);
   subtitle.textContent = cue ? cue.text : "";
-  subtitle.style.opacity = cue ? "1" : "0";
+  const captionAlpha = cue ? Math.min(1,(timeMs-cue.startMs)/160,(cue.endMs-timeMs)/160) : 0;
+  subtitle.style.opacity = String(Math.max(0,captionAlpha));
   const scene = DATA.scenes.find(item => timeMs >= item.startMs && timeMs < item.endMs);
   if (!scene) { frame.style.opacity = "0"; return; }
   const progress = Math.max(0,Math.min(1,(timeMs-scene.startMs)/(scene.endMs-scene.startMs)));
   const alpha = Math.min(1,progress*5,(1-progress)*5);
+  const bottomLine = document.getElementById("bottom-line");
+  bottomLine.style.transform = "scaleX(" + progress + ")";
+  bottomLine.style.transformOrigin = DATA.language === "ar" ? "right center" : "left center";
   frame.style.opacity = String(alpha);
   frame.style.transform = "translateY(" + ((1-alpha)*36) + "px) scale(" + (.94+.06*alpha) + ")";
   heading.textContent = scene.title;
   heading.style.fontSize = Math.max(46,76-Math.max(0,scene.title.length-18)*1.35) + "px";
+  heading.style.transform = "translateY(" + ((1-progress)*28) + "px)";
   label.textContent = scene.id.replaceAll("-"," ").toUpperCase();
   motif.innerHTML = MOTIFS[scene.visual] || MOTIFS.title;
-  motif.style.transform = "translateY(" + ((1-alpha)*24) + "px) scale(" + (.9+.1*alpha) + ")";
+  motif.style.transform = "translateY(" + ((1-progress)*70) + "px) scale(" + (.75+.25*progress) + ")";
+  motif.querySelectorAll("circle").forEach((node,index) => {
+    const scale = Math.max(.12,Math.min(1,progress*1.5-index*.12));
+    node.style.transform = "scale(" + scale + ")";
+  });
+  motif.querySelectorAll("path").forEach(node => {
+    const length = node.getTotalLength();
+    node.style.strokeDasharray = String(length);
+    node.style.strokeDashoffset = String(length*(1-progress));
+  });
+  motif.querySelectorAll("rect").forEach(node => {
+    node.style.transform = "scaleY(" + (.55+.45*progress) + ")";
+  });
 };
 window.__renderAt(0);
 </script>
