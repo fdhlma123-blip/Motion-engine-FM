@@ -112,7 +112,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
           fc-cache -f
-          ffmpeg -filters | grep subtitles
+          fc-match "Noto Sans Arabic"
+          fc-match "Noto Naskh Arabic"
       - name: Install unified engine dependencies
         working-directory: unified-engine
         run: npm install --no-audit --no-fund
