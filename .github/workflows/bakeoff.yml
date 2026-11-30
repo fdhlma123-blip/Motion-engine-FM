@@ -188,7 +188,7 @@ jobs:
         run: |
           set -o pipefail
           set +e
-          npx --no-install givemotion check fixture.html 2>&1 | tee results/givemotion.check.log
+          npx --no-install givemotion check givemotion/fixture.html 2>&1 | tee results/givemotion.check.log
           rc=${PIPESTATUS[0]}
           echo "givemotion check exit code: $rc" | tee -a results/givemotion.check.log
           echo "givemotion check exit code: $rc"
@@ -203,7 +203,7 @@ jobs:
           set -o pipefail
           set +e
           /usr/bin/time -v -o results/givemotion.time.txt \
-            npx --no-install givemotion render fixture.html \
+            npx --no-install givemotion render givemotion/fixture.html \
               -o results/givemotion.mp4 \
               --fps 30 \
               --width 1080 \
