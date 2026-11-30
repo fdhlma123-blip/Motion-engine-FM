@@ -22,6 +22,7 @@ function sceneSource(scene: PlannedScene, text: string, durationMs: number, text
   const title = JSON.stringify(scene.title);
   const body = JSON.stringify(text);
   const duration = Math.max(0.05, durationMs / 1000);
+  const fade = Math.min(0.6, duration / 4);
   const accentByVisual = {title:"#38bdf8",diagram:"#34d399",stat:"#fbbf24",timeline:"#a78bfa",comparison:"#fb7185",outro:"#38bdf8"} as const;
   const accent = accentByVisual[scene.visual];
   const motifByVisual: Record<PlannedScene["visual"], string> = {
@@ -48,8 +49,8 @@ export default makeScene2D(function* (view) {
   );
   ${motif}
   panel().opacity(0); heading().opacity(0); caption().opacity(0);
-  yield* all(panel().opacity(1, 0.45), heading().opacity(1, 0.55), caption().opacity(1, 0.7));
-  yield* waitFor(${duration.toFixed(3)});
+  yield* all(panel().opacity(1, ${fade * 0.65}), heading().opacity(1, ${fade * 0.8}), caption().opacity(1, ${fade}));
+  yield* waitFor(${Math.max(0, duration - fade).toFixed(3)});
 });
 `;
 }
