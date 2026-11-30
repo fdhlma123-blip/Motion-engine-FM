@@ -1,0 +1,1 @@
+{"$schema":"../theme.schema.json","name":"future-gradient","colors":{"background":"#0D0B1F","surface":"#1A1636","primary":"#6366F1","secondary":"#EC4899","accent":"#FDE047","text":"#FFFFFF","warning":"#FB7185","success":"#4ADE80"},"gradientAngleDeg":135,"glowOpacity":0.3}
