@@ -10,6 +10,7 @@ test("generates a Motion Canvas scene per planned scene and synchronized SRT", a
   const plan = createPlan(project);
   const files = generateMotionCanvasProject(project, plan);
   assert.ok(files["src/project.ts"]);
+  assert.ok(files["src/env.d.ts"]);
   assert.ok(files["src/scenes/01-intro.tsx"]);
   assert.ok(files["src/scenes/02-learning.tsx"]);
   assert.ok(files["src/scenes/03-result.tsx"]);
