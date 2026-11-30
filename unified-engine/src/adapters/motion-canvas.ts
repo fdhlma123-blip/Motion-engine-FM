@@ -22,7 +22,18 @@ function sceneSource(scene: PlannedScene, text: string, durationMs: number, text
   const title = JSON.stringify(scene.title);
   const body = JSON.stringify(text);
   const duration = Math.max(0.05, durationMs / 1000);
-  return `import {makeScene2D, Rect, Txt} from "@motion-canvas/2d";
+  const accentByVisual = {title:"#38bdf8",diagram:"#34d399",stat:"#fbbf24",timeline:"#a78bfa",comparison:"#fb7185",outro:"#38bdf8"} as const;
+  const accent = accentByVisual[scene.visual];
+  const motifByVisual: Record<PlannedScene["visual"], string> = {
+    title: `view.add(<Rect x={0} y={390} width={480} height={12} radius={6} fill="${accent}" />);`,
+    diagram: `view.add(<Rect x={0} y={390} width={500} height={10} radius={5} fill="${accent}" />); view.add(<Circle x={-230} y={390} size={58} fill="${accent}" />); view.add(<Circle x={0} y={390} size={58} fill="${accent}" />); view.add(<Circle x={230} y={390} size={58} fill="${accent}" />);`,
+    stat: `view.add(<Circle x={0} y={390} size={210} fill="${accent}" opacity={0.22} />);`,
+    timeline: `view.add(<Rect x={0} y={390} width={560} height={10} radius={5} fill="${accent}" />); view.add(<Circle x={-250} y={390} size={42} fill="${accent}" />); view.add(<Circle x={0} y={390} size={42} fill="${accent}" />); view.add(<Circle x={250} y={390} size={42} fill="${accent}" />);`,
+    comparison: `view.add(<Rect x={-145} y={390} width={230} height={150} radius={22} fill="${accent}" opacity={0.28} />); view.add(<Rect x={145} y={390} width={230} height={150} radius={22} fill="${accent}" opacity={0.55} />);`,
+    outro: `view.add(<Rect x={0} y={390} width={520} height={16} radius={8} fill="${accent}" />);`,
+  };
+  const motif = motifByVisual[scene.visual];
+  return `import {makeScene2D, Rect, Circle, Txt} from "@motion-canvas/2d";
 import {createRef, all, waitFor} from "@motion-canvas/core";
 
 export default makeScene2D(function* (view) {
@@ -35,6 +46,7 @@ export default makeScene2D(function* (view) {
       <Txt ref={caption} y={80} width={820} fontFamily="Noto Sans Arabic" fontSize={54} lineHeight={1.35} fill="#dbeafe" textAlign="center" textDirection={${JSON.stringify(textDirection)}} textWrap>{${body}}</Txt>
     </Rect>,
   );
+  ${motif}
   panel().opacity(0); heading().opacity(0); caption().opacity(0);
   yield* all(panel().opacity(1, 0.45), heading().opacity(1, 0.55), caption().opacity(1, 0.7));
   yield* waitFor(${duration.toFixed(3)});
