@@ -47,7 +47,7 @@ export function buildBrowserHtml(project: Project, plan: BrowserRenderPlan): str
   if (unsupported) throw new Error("Browser renderer does not validate renderer " + unsupported.resolvedRenderer + " for scene " + unsupported.id);
   const payload = JSON.stringify({
     scenes: plan.scenes,
-    cues: project.cues,
+    cues: plan.subtitles,
     language: plan.language,
     durationMs: plan.durationMs
   }).replaceAll("<", "\\u003c");
