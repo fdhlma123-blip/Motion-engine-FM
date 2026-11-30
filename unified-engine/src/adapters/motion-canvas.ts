@@ -1,5 +1,5 @@
 import {mkdir, writeFile} from "node:fs/promises";
-import {dirname, join} from "node:path";
+import {basename, dirname, extname, join} from "node:path";
 import type {Project, PlannedScene} from "../types.js";
 
 export interface MotionCanvasPlan {
@@ -57,6 +57,8 @@ export default makeScene2D(function* (view) {
 export function generateMotionCanvasProject(project: Project, plan: MotionCanvasPlan, options: MotionCanvasOptions = {}): GeneratedFiles {
   const unsupported = plan.scenes.find(scene => scene.resolvedRenderer !== "motion-canvas");
   if (unsupported) throw new Error(`Motion Canvas adapter cannot render scene "${unsupported.id}" with renderer "${unsupported.resolvedRenderer}"`);
+  const outputDirectory = dirname(plan.outputFile);
+  const outputName = basename(plan.outputFile, extname(plan.outputFile));
   const files: GeneratedFiles = {};
   const imports: string[] = [];
   const scenes: string[] = [];
@@ -78,17 +80,17 @@ export function generateMotionCanvasProject(project: Project, plan: MotionCanvas
     files["src/scenes/99-tail.tsx"] = `import {makeScene2D} from "@motion-canvas/2d"; import {waitFor} from "@motion-canvas/core"; export default makeScene2D(function* () { yield* waitFor(${((plan.durationMs - cursor) / 1000).toFixed(3)}); });\n`;
     imports.push('import tail from "./scenes/99-tail?scene";'); scenes.push("tail");
   }
-  files["src/project.ts"] = `${imports.join("\n")}\nimport {makeProject} from "@motion-canvas/core";\nexport default makeProject({ name: ${JSON.stringify(plan.title)}, scenes: [${scenes.join(", ")}], audio: ${JSON.stringify(project.narration.audioFile)} });\n`;
+  files["src/project.ts"] = `${imports.join("\n")}\nimport {makeProject} from "@motion-canvas/core";\nexport default makeProject({ name: ${JSON.stringify(outputName)}, scenes: [${scenes.join(", ")}], audio: ${JSON.stringify(project.narration.audioFile)} });\n`;
   files["index.html"] = `<!doctype html><html lang="${plan.language}" dir="${plan.language === "ar" ? "rtl" : "ltr"}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(plan.title)}</title></head><body><script type="module" src="/src/project.ts"></script></body></html>\n`;
   files["vite.config.ts"] = options.includeGplFfmpegExporter
-    ? `import {defineConfig} from "vite"; import preact from "@preact/preset-vite"; import motionCanvasModule from "@motion-canvas/vite-plugin"; import ffmpegModule from "@motion-canvas/ffmpeg"; const motionCanvas = typeof motionCanvasModule === "function" ? motionCanvasModule : (motionCanvasModule as any).default; const ffmpeg = typeof ffmpegModule === "function" ? ffmpegModule : (ffmpegModule as any).default; export default defineConfig({plugins:[preact(),motionCanvas({buildForEditor:true}),ffmpeg()]});\n`
+    ? `import {defineConfig} from "vite"; import preact from "@preact/preset-vite"; import motionCanvasModule from "@motion-canvas/vite-plugin"; import ffmpegModule from "@motion-canvas/ffmpeg"; const motionCanvas = typeof motionCanvasModule === "function" ? motionCanvasModule : (motionCanvasModule as any).default; const ffmpeg = typeof ffmpegModule === "function" ? ffmpegModule : (ffmpegModule as any).default; export default defineConfig({plugins:[preact(),motionCanvas({buildForEditor:true,output:${JSON.stringify(outputDirectory)}}),ffmpeg()]});\n`
     : `import {defineConfig} from "vite"; import preact from "@preact/preset-vite"; import motionCanvasModule from "@motion-canvas/vite-plugin"; const motionCanvas = typeof motionCanvasModule === "function" ? motionCanvasModule : (motionCanvasModule as any).default; export default defineConfig({plugins:[preact(),motionCanvas({buildForEditor:true})]});\n`;
   files["tsconfig.json"] = `{"extends":"@motion-canvas/2d/tsconfig.project.json","compilerOptions":{"moduleResolution":"Bundler","skipLibCheck":true,"types":["node","vite/client"]},"include":["src","vite.config.ts"]}\n`;
   files["src/env.d.ts"] = `declare module "*?scene" { const scene: any; export default scene; }\n`;
   const dependencies: Record<string, string> = {"@motion-canvas/core":"3.17.2","@motion-canvas/2d":"3.17.2"};
   if (options.includeGplFfmpegExporter) dependencies["@motion-canvas/ffmpeg"] = "3.17.2";
   files["package.json"] = JSON.stringify({name:safeName(plan.projectId),private:true,type:"module",scripts:{dev:"vite",build:"tsc --noEmit && vite build"},dependencies,devDependencies:{"@motion-canvas/ui":"3.17.2","@motion-canvas/vite-plugin":"3.17.2","@preact/preset-vite":"^2.9.0",preact:"^10.19.0","@types/node":"^22.0.0",typescript:"^5.7.0",vite:"^5.4.0"}}, null, 2) + "\n";
-  files["README.md"] = `# ${plan.title}\n\nGenerated Motion Canvas project for ${plan.projectId}.\n\n1. Install Node.js 22+ and FFmpeg.\n2. Run npm install.\n3. Put narration at ${project.narration.audioFile} (or update src/project.ts).\n4. Run npm run dev to preview.\n5. In Motion Canvas project settings, set resolution to ${plan.format.width}x${plan.format.height} and frame rate to ${plan.format.fps} fps.\n6. Build with npm run build.\n\n${options.includeGplFfmpegExporter ? "The official Motion Canvas FFmpeg exporter is enabled. It is GPLv3; review its license before redistributing the generated project or tooling. Use the editor Export panel to render MP4." : "No video exporter is bundled by default. Regenerate with --with-ffmpeg-exporter to opt into the official GPLv3 exporter."}\n\nThe generated subtitles.srt uses narration cue timings and can be burned in or muxed in a separate post-processing step.\n`;
+  files["README.md"] = `# ${plan.title}\n\nGenerated Motion Canvas project for ${plan.projectId} (${plan.title}).\n\nExpected MP4 path: ${plan.outputFile}.\n\n1. Install Node.js 22+ and FFmpeg.\n2. Run npm install.\n3. Put narration at ${project.narration.audioFile} (or update src/project.ts).\n4. Run npm run dev to preview.\n5. In Motion Canvas project settings, set resolution to ${plan.format.width}x${plan.format.height} and frame rate to ${plan.format.fps} fps.\n6. Build with npm run build.\n\n${options.includeGplFfmpegExporter ? "The official Motion Canvas FFmpeg exporter is enabled. It is GPLv3; review its license before redistributing the generated project or tooling. Use the editor Export panel to render MP4." : "No video exporter is bundled by default. Regenerate with --with-ffmpeg-exporter to opt into the official GPLv3 exporter."}\n\nThe generated subtitles.srt uses narration cue timings and can be burned in or muxed in a separate post-processing step.\n`;
   files["subtitles.srt"] = toSrt(plan.subtitles);
   return files;
 }
