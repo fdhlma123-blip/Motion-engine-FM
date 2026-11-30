@@ -1,8 +1,8 @@
 # Motion Canvas adapter
 
-The adapter converts the validated, renderer-independent project plan into a standalone Motion Canvas 3.17.2 project scaffold.
+The adapter converts the validated, renderer-independent project plan into a standalone Motion Canvas 3.17.2 project.
 
-## Generate
+## Generate a preview project
 
 From the `unified-engine` directory:
 
@@ -14,17 +14,26 @@ npm install
 npm run dev
 ```
 
-The generated project contains one scene per planned scene, explicit blank scenes for gaps in the narration timeline, the narration track reference, and a synchronized SRT subtitle file. Arabic cue strings are passed through unchanged after NFC normalization; the generated page uses RTL document direction and an Arabic-capable font family.
+The generated project contains one scene per planned scene, explicit blank scenes for gaps in the narration timeline, the narration track reference, and a synchronized SRT subtitle file. Arabic cue strings are passed through unchanged after NFC normalization; both the document and Motion Canvas canvas text use RTL direction.
 
-Set the generated Motion Canvas project's resolution and frame rate in its project settings to the values in the input JSON. The scaffold prints the requested values in its README.
+## Enable MP4 export (optional)
 
-## Export boundary
+The official Motion Canvas FFmpeg exporter is GPLv3. It is not installed by default. To explicitly opt into it:
 
-This adapter currently generates and type-checks the Motion Canvas authoring project; it does not claim to render an MP4. The upstream Motion Canvas FFmpeg exporter package is GPLv3, while Motion Canvas core and 2D packages are MIT. It is intentionally not installed or bundled by this adapter. A deployment that chooses that exporter must review and satisfy its license obligations. The SRT can be burned into or muxed with the exported video in a separate FFmpeg post-processing stage.
+```bash
+cd unified-engine
+npm run scaffold -- examples/arabic-short.json ../generated/arabic-short --with-ffmpeg-exporter
+cd ../generated/arabic-short
+npm install
+npm run dev
+```
 
-## Known limits
+Open the Motion Canvas editor's Export panel and choose the FFmpeg video exporter. The generated project writes video files to its `output/` directory. Review the exporter GPLv3 terms before redistributing the generated project, build environment or exporter-based tooling. The unified engine core and Motion Canvas core/2D packages remain separate from this optional exporter.
 
-- Subtitle cue times are emitted exactly to SRT milliseconds, but text is not yet animated word-by-word inside the scene.
-- Font availability depends on the rendering host; install or bundle a licensed Arabic font such as Noto Sans Arabic.
-- The generated preview requires Node.js 22+, network access for npm dependencies, and a Motion Canvas-compatible browser.
-- A successful scaffold build is not an end-to-end MP4 render test.
+Set the generated Motion Canvas project's resolution and frame rate in project settings to match the input JSON (for example, 1080x1920 at 30 fps). Install or bundle a licensed Arabic font such as Noto Sans Arabic on the rendering host.
+
+## Export boundary and known limits
+
+The adapter generates a Motion Canvas project and can optionally enable its official interactive FFmpeg exporter. It does not yet provide a fully automated headless GitHub Actions render or an end-to-end MP4 smoke test.
+
+Subtitle cue times are emitted exactly to SRT milliseconds, but subtitles are not yet animated word-by-word inside the scenes. The SRT can be burned into or muxed with the exported video as a separate post-processing step. Font availability depends on the rendering host.
