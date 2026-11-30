@@ -2,11 +2,6 @@ name: Renderer Bake-off
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "bakeoff/**"
-      - "tools/bakeoff_verify.py"
-      - ".github/workflows/bakeoff.yml"
 
 permissions:
   contents: read
