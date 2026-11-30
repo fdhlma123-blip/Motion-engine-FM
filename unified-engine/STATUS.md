@@ -9,7 +9,7 @@
 - Explicit opt-in integration for the official Motion Canvas FFmpeg exporter (GPLv3), enabling manual MP4 export through the Motion Canvas editor.
 - Generated-project TypeScript configuration and `?scene` module declarations, based on the upstream template.
 - Unit tests for planning, overlap validation, Arabic helpers, generated scenes, subtitle timing and optional exporter configuration.
-- GitHub Actions workflow for type checking, tests and a generated Motion Canvas project build smoke test.
+- GitHub Actions workflow for type checking, tests and build smoke tests for the default and optional-exporter Motion Canvas projects; generated projects are uploaded as downloadable workflow artifacts.
 - Third-party license matrix and adapter integration documentation.
 
 ## Still outstanding
