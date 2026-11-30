@@ -28,3 +28,11 @@ test("preserves narration duration gaps with blank timeline scenes", async () =>
   assert.ok(files["src/scenes/02-gap.tsx"]);
   assert.match(files["src/scenes/02-gap.tsx"]!, /waitFor\(0\.500\)/);
 });
+
+test("enables the GPLv3 FFmpeg exporter only when explicitly requested", async () => {
+  const project = JSON.parse(await readFile(new URL("../examples/arabic-short.json", import.meta.url), "utf8")) as Project;
+  const files = generateMotionCanvasProject(project, createPlan(project), {includeGplFfmpegExporter: true});
+  assert.match(files["package.json"]!, /"@motion-canvas\/ffmpeg": "3\.17\.2"/);
+  assert.match(files["vite.config.ts"]!, /ffmpeg\(\)/);
+  assert.match(files["README.md"]!, /GPLv3/);
+});
