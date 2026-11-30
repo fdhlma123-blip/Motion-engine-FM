@@ -17,7 +17,7 @@ export type GeneratedFiles = Record<string, string>;
 function safeName(value: string): string {
   return value.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "scene";
 }
-function sceneSource(scene: PlannedScene, text: string, durationMs: number): string {
+function sceneSource(scene: PlannedScene, text: string, durationMs: number, textDirection: "rtl" | "ltr"): string {
   const title = JSON.stringify(scene.title);
   const body = JSON.stringify(text);
   const duration = Math.max(0.05, durationMs / 1000);
@@ -30,8 +30,8 @@ export default makeScene2D(function* (view) {
   const caption = createRef<Txt>();
   view.add(
     <Rect ref={panel} width={920} height={1540} radius={54} fill="#101827" stroke="#26364d" lineWidth={3}>
-      <Txt ref={heading} y={-430} width={820} fontFamily="Noto Sans Arabic" fontSize={72} fontWeight={700} fill="#ffffff" textAlign="center" textWrap>{${title}}</Txt>
-      <Txt ref={caption} y={80} width={820} fontFamily="Noto Sans Arabic" fontSize={54} lineHeight={1.35} fill="#dbeafe" textAlign="center" textWrap>{${body}}</Txt>
+      <Txt ref={heading} y={-430} width={820} fontFamily="Noto Sans Arabic" fontSize={72} fontWeight={700} fill="#ffffff" textAlign="center" textDirection={${JSON.stringify(textDirection)}} textWrap>{${title}}</Txt>
+      <Txt ref={caption} y={80} width={820} fontFamily="Noto Sans Arabic" fontSize={54} lineHeight={1.35} fill="#dbeafe" textAlign="center" textDirection={${JSON.stringify(textDirection)}} textWrap>{${body}}</Txt>
     </Rect>,
   );
   panel().opacity(0); heading().opacity(0); caption().opacity(0);
@@ -54,7 +54,7 @@ export function generateMotionCanvasProject(project: Project, plan: MotionCanvas
       files[`src/scenes/${gapName}.tsx`] = `import {makeScene2D} from "@motion-canvas/2d"; import {waitFor} from "@motion-canvas/core"; export default makeScene2D(function* () { yield* waitFor(${(gap / 1000).toFixed(3)}); });\n`;
       imports.push(`import gap${index} from "./scenes/${gapName}?scene";`); scenes.push(`gap${index}`);
     }
-    files[`src/scenes/${name}.tsx`] = sceneSource(scene, cueText, scene.endMs - scene.startMs);
+    files[`src/scenes/${name}.tsx`] = sceneSource(scene, cueText, scene.endMs - scene.startMs, plan.language === "ar" ? "rtl" : "ltr");
     imports.push(`import scene${index} from "./scenes/${name}?scene";`); scenes.push(`scene${index}`);
     cursor = scene.endMs;
   });
