@@ -1,0 +1,92 @@
+import {mkdir, writeFile} from "node:fs/promises";
+import {dirname, join} from "node:path";
+import type {Project, PlannedScene} from "../types.js";
+
+export interface MotionCanvasPlan {
+  projectId: string;
+  title: string;
+  language: "ar" | "en";
+  durationMs: number;
+  format: Project["format"];
+  scenes: PlannedScene[];
+  subtitles: Project["cues"];
+  outputFile: string;
+}
+export type GeneratedFiles = Record<string, string>;
+
+function safeName(value: string): string {
+  return value.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "scene";
+}
+function sceneSource(scene: PlannedScene, text: string, durationMs: number): string {
+  const title = JSON.stringify(scene.title);
+  const body = JSON.stringify(text);
+  const duration = Math.max(0.05, durationMs / 1000);
+  return `import {makeScene2D, Rect, Txt} from "@motion-canvas/2d";
+import {createRef, all, waitFor} from "@motion-canvas/core";
+
+export default makeScene2D(function* (view) {
+  const panel = createRef<Rect>();
+  const heading = createRef<Txt>();
+  const caption = createRef<Txt>();
+  view.add(
+    <Rect ref={panel} width={920} height={1540} radius={54} fill="#101827" stroke="#26364d" lineWidth={3}>
+      <Txt ref={heading} y={-430} width={820} fontFamily="Noto Sans Arabic" fontSize={72} fontWeight={700} fill="#ffffff" textAlign="center" textWrap>{${title}}</Txt>
+      <Txt ref={caption} y={80} width={820} fontFamily="Noto Sans Arabic" fontSize={54} lineHeight={1.35} fill="#dbeafe" textAlign="center" textWrap>{${body}}</Txt>
+    </Rect>,
+  );
+  panel().opacity(0); heading().opacity(0); caption().opacity(0);
+  yield* all(panel().opacity(1, 0.45), heading().opacity(1, 0.55), caption().opacity(1, 0.7));
+  yield* waitFor(${duration.toFixed(3)});
+});
+`;
+}
+export function generateMotionCanvasProject(project: Project, plan: MotionCanvasPlan): GeneratedFiles {
+  const files: GeneratedFiles = {};
+  const imports: string[] = [];
+  const scenes: string[] = [];
+  let cursor = 0;
+  plan.scenes.forEach((scene, index) => {
+    const name = `${String(index + 1).padStart(2, "0")}-${safeName(scene.id)}`;
+    const cueText = scene.cueIds.map(id => project.cues.find(cue => cue.id === id)?.text ?? "").filter(Boolean).join("\\n");
+    const gap = Math.max(0, scene.startMs - cursor);
+    if (gap > 0) {
+      const gapName = `${String(index + 1).padStart(2, "0")}-gap`;
+      files[`src/scenes/${gapName}.tsx`] = `import {makeScene2D} from "@motion-canvas/2d"; import {waitFor} from "@motion-canvas/core"; export default makeScene2D(function* () { yield* waitFor(${(gap / 1000).toFixed(3)}); });\n`;
+      imports.push(`import gap${index} from "./scenes/${gapName}?scene";`); scenes.push(`gap${index}`);
+    }
+    files[`src/scenes/${name}.tsx`] = sceneSource(scene, cueText, scene.endMs - scene.startMs);
+    imports.push(`import scene${index} from "./scenes/${name}?scene";`); scenes.push(`scene${index}`);
+    cursor = scene.endMs;
+  });
+  if (cursor < plan.durationMs) {
+    files["src/scenes/99-tail.tsx"] = `import {makeScene2D} from "@motion-canvas/2d"; import {waitFor} from "@motion-canvas/core"; export default makeScene2D(function* () { yield* waitFor(${((plan.durationMs - cursor) / 1000).toFixed(3)}); });\n`;
+    imports.push('import tail from "./scenes/99-tail?scene";'); scenes.push("tail");
+  }
+  files["src/project.ts"] = `${imports.join("\n")}\nimport {makeProject} from "@motion-canvas/core";\nexport default makeProject({ name: ${JSON.stringify(plan.title)}, scenes: [${scenes.join(", ")}], audio: ${JSON.stringify(project.narration.audioFile)} });\n`;
+  files["index.html"] = `<!doctype html><html lang="${plan.language}" dir="${plan.language === "ar" ? "rtl" : "ltr"}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(plan.title)}</title></head><body><script type="module" src="/src/project.ts"></script></body></html>\n`;
+  files["vite.config.ts"] = `import {defineConfig} from "vite"; import preact from "@preact/preset-vite"; import motionCanvas from "@motion-canvas/vite-plugin"; export default defineConfig({plugins:[preact(),motionCanvas({buildForEditor:true})]});\n`;
+  files["tsconfig.json"] = `{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","jsxImportSource":"@motion-canvas/2d","strict":true,"skipLibCheck":true,"types":["node"]},"include":["src","vite.config.ts"]}\n`;
+  files["package.json"] = `{"name":${JSON.stringify(safeName(plan.projectId))},"private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},"dependencies":{"@motion-canvas/core":"3.17.2","@motion-canvas/2d":"3.17.2"},"devDependencies":{"@motion-canvas/ui":"3.17.2","@motion-canvas/vite-plugin":"3.17.2","@preact/preset-vite":"^2.9.0","preact":"^10.19.0","typescript":"^5.7.0","vite":"^5.4.0"}}\n`;
+  files["README.md"] = `# ${plan.title}\n\nGenerated Motion Canvas project for ${plan.projectId}.\n\n1. Install Node.js 22+ and FFmpeg.\n2. Run npm install.\n3. Put narration at ${project.narration.audioFile} (or update src/project.ts).\n4. Run npm run dev to preview; run npm run build to compile.\n\nThis scaffold does not bundle a video exporter. Motion Canvas' official FFmpeg exporter is GPLv3; add it only after reviewing licensing implications.\n`;
+  files["subtitles.srt"] = toSrt(plan.subtitles);
+  return files;
+}
+export async function writeMotionCanvasProject(project: Project, plan: MotionCanvasPlan, outputDir: string): Promise<string[]> {
+  const files = generateMotionCanvasProject(project, plan);
+  for (const [relative, content] of Object.entries(files)) {
+    const target = join(outputDir, relative);
+    await mkdir(dirname(target), {recursive: true});
+    await writeFile(target, content, "utf8");
+  }
+  return Object.keys(files);
+}
+function toSrt(cues: Project["cues"]): string {
+  return [...cues].sort((a,b)=>a.startMs-b.startMs).map((cue,index)=>`${index+1}\n${srtTime(cue.startMs)} --> ${srtTime(cue.endMs)}\n${cue.text}\n`).join("\n");
+}
+function srtTime(ms: number): string {
+  const v=Math.max(0,Math.round(ms)), h=Math.floor(v/3600000), m=Math.floor(v%3600000/60000), s=Math.floor(v%60000/1000), z=v%1000;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")},${String(z).padStart(3,"0")}`;
+}
+function escapeHtml(value: string): string {
+  return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+}
