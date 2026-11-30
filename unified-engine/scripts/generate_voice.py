@@ -66,7 +66,7 @@ async def main(project_path: Path) -> None:
     ], check=True)
     narration["durationMs"] = round(probe_duration(audio_path) * 1000)
     narration["generateVoice"] = False
-    project_path.write_text(json.dumps(project, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    project_path.write_text(json.dumps(project, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Voice generated: {audio_path.name}; duration={narration['durationMs']}ms; voice={voice}")
 
 
