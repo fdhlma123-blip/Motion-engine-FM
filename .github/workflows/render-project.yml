@@ -1,0 +1,86 @@
+name: Render Production Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_json:
+        description: "Project JSON path, for example projects/episode-001/project.json"
+        required: true
+        type: string
+  push:
+    branches:
+      - main
+      - integration/unified-motion-engine
+    paths:
+      - "projects/**"
+      - "unified-engine/src/**"
+      - "unified-engine/package.json"
+      - ".github/workflows/render-project.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            projects
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          fc-cache -f
+          fc-match "Noto Sans Arabic"
+      - name: Install engine dependencies
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: unified-engine
+        run: npx playwright install --with-deps chromium
+      - name: Render selected production project(s)
+        id: render
+        working-directory: unified-engine
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PROJECT_JSON: ${{ inputs.project_json }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            case "$PROJECT_JSON" in
+              projects/*.json) ;;
+              *) echo "Project path must be inside projects/ and end in .json"; exit 2 ;;
+            esac
+            file="../$PROJECT_JSON"
+            test -f "$file" || { echo "Project not found: $PROJECT_JSON"; exit 2; }
+            npm run render -- "$file"
+            echo "rendered=true" >> "$GITHUB_OUTPUT"
+          else
+            mapfile -t files < <(find ../projects -type f -name project.json 2>/dev/null | sort)
+            if [[ ${#files[@]} -eq 0 ]]; then
+              echo "No projects/*/project.json files found; nothing to render."
+              echo "rendered=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            for file in "${files[@]}"; do
+              echo "Rendering $file"
+              npm run render -- "$file"
+            done
+            echo "rendered=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload production videos, subtitles and reports
+        if: success() && steps.render.outputs.rendered == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-videos-${{ github.run_number }}
+          path: projects/**/out/*
+          if-no-files-found: error
+          retention-days: 30
