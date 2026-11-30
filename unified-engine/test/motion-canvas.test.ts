@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import type {Project} from "../src/types.js";
+import {createPlan} from "../src/planner.js";
+import {generateMotionCanvasProject} from "../src/adapters/motion-canvas.js";
+
+test("generates a Motion Canvas scene per planned scene and synchronized SRT", async () => {
+  const project = JSON.parse(await readFile(new URL("../examples/arabic-short.json", import.meta.url), "utf8")) as Project;
+  const plan = createPlan(project);
+  const files = generateMotionCanvasProject(project, plan);
+  assert.ok(files["src/project.ts"]);
+  assert.ok(files["src/scenes/01-intro.tsx"]);
+  assert.ok(files["src/scenes/02-learning.tsx"]);
+  assert.ok(files["src/scenes/03-result.tsx"]);
+  assert.match(files["src/project.ts"]!, /audio: "assets\/voice.wav"/);
+  assert.match(files["subtitles.srt"]!, /00:00:03,000 --> 00:00:07,000/);
+  assert.match(files["src/scenes/01-intro.tsx"]!, /كيف يستطيع الذكاء الاصطناعي/);
+});
+
+test("preserves narration duration gaps with blank timeline scenes", async () => {
+  const project = JSON.parse(await readFile(new URL("../examples/arabic-short.json", import.meta.url), "utf8")) as Project;
+  project.scenes[1]!.cueIds = ["c"];
+  project.scenes[2]!.cueIds = ["b"];
+  assert.throws(() => createPlan(project), /Scenes are not ordered/);
+});
