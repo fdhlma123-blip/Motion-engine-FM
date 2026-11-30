@@ -45,12 +45,12 @@ window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
 tl.fromTo("#title",{y:80,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out"},0);
 tl.fromTo("#card",{y:100,scale:.9,opacity:0},{y:0,scale:1,opacity:1,duration:1,ease:"power3.out"},0);
-tl.fromTo("#icon",{scale:.6,rotation:0},{scale:1,rotation:72,duration:4.6,ease:"none"},0);
+tl.fromTo("#icon",{scale:.6,rotation:0},{scale:1,rotation:72,duration:10,ease:"none"},0);
 tl.fromTo("#line",{scaleX:0},{scaleX:1,duration:4.6,ease:"power2.out"},0);
 tl.fromTo("#counter",{textContent:0},{textContent:100,duration:4.6,ease:"none",snap:{textContent:1}},0);
-tl.fromTo("#network",{x:180,scale:.85,opacity:0},{x:0,scale:1,opacity:1,duration:.5,ease:"power2.out"},4.6);
+tl.fromTo("#network",{x:180,scale:.85,opacity:0},{x:0,scale:1,opacity:1,duration:.5,ease:"power2.out"},5.2);
 tl.to("#camera",{scale:1.105,duration:7,ease:"none"},3);
-tl.to("#subtitle",{opacity:.45,duration:.1},4.8);
+tl.to("#subtitle",{opacity:.45,duration:.1},5.0);
 tl.to("#subtitle",{opacity:1,duration:.1},5.0);
 window.__timelines["main"]=tl;
 </script>
