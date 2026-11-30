@@ -82,7 +82,8 @@ export function generateMotionCanvasProject(project: Project, plan: MotionCanvas
   files["vite.config.ts"] = options.includeGplFfmpegExporter
     ? `import {defineConfig} from "vite"; import preact from "@preact/preset-vite"; import motionCanvas from "@motion-canvas/vite-plugin"; import ffmpeg from "@motion-canvas/ffmpeg"; export default defineConfig({plugins:[preact(),motionCanvas({buildForEditor:true}),ffmpeg()]});\n`
     : `import {defineConfig} from "vite"; import preact from "@preact/preset-vite"; import motionCanvas from "@motion-canvas/vite-plugin"; export default defineConfig({plugins:[preact(),motionCanvas({buildForEditor:true})]});\n`;
-  files["tsconfig.json"] = `{"extends":"@motion-canvas/2d/tsconfig.project.json","compilerOptions":{"types":["node"]},"include":["src","vite.config.ts"]}\n`;
+  files["tsconfig.json"] = `{"extends":"@motion-canvas/2d/tsconfig.project.json","compilerOptions":{"moduleResolution":"Bundler","skipLibCheck":true,"types":["node","vite/client"]},"include":["src","vite.config.ts"]}\n`;
+  files["src/env.d.ts"] = `declare module "*?scene" { const scene: any; export default scene; }\n`;
   const dependencies: Record<string, string> = {"@motion-canvas/core":"3.17.2","@motion-canvas/2d":"3.17.2"};
   if (options.includeGplFfmpegExporter) dependencies["@motion-canvas/ffmpeg"] = "3.17.2";
   files["package.json"] = JSON.stringify({name:safeName(plan.projectId),private:true,type:"module",scripts:{dev:"vite",build:"tsc --noEmit && vite build"},dependencies,devDependencies:{"@motion-canvas/ui":"3.17.2","@motion-canvas/vite-plugin":"3.17.2","@preact/preset-vite":"^2.9.0",preact:"^10.19.0","@types/node":"^22.0.0",typescript:"^5.7.0",vite:"^5.4.0"}}, null, 2) + "\n";
