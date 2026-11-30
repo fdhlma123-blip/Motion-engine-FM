@@ -59,7 +59,7 @@ async def main(project_path: Path) -> None:
             concat_items.append(silence)
             cursor_ms += pause_ms
     listing = work / "concat.txt"
-    listing.write_text("".join("file '" + str(p.resolve()).replace("'", "'\\''") + "'\\n" for p in concat_items), encoding="utf-8")
+    listing.write_text("".join("file '" + str(p.resolve()).replace("'", "'\\''") + "'\n" for p in concat_items), encoding="utf-8")
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat",
         "-safe", "0", "-i", str(listing), "-c:a", "pcm_s16le", str(audio_path)
