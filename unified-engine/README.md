@@ -31,4 +31,4 @@ npm run check
 npm run scaffold -- examples/arabic-short.json ../generated/arabic-short --with-ffmpeg-exporter
 ```
 
-See [docs/INTEGRATION.md](docs/INTEGRATION.md) for adapter boundaries and licensing notes.
+The CI workflow uploads the generated project folders as downloadable artifacts (one standard scaffold and one with the optional exporter). See [docs/INTEGRATION.md](docs/INTEGRATION.md) for adapter boundaries and licensing notes.
