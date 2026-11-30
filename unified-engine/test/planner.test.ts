@@ -43,3 +43,9 @@ test("wraps subtitle text into readable lines", () => {
   assert.deepEqual(subtitleLines("one two three four", 8), ["one two", "three", "four"]);
   assert.throws(() => subtitleLines("test", 0), /positive integer/);
 });
+
+test("rejects overlapping planned scenes", () => {
+  const project = structuredClone(sample);
+  project.cues[1]!.startMs = 2500;
+  assert.throws(() => createPlan(project), /overlap/);
+});
