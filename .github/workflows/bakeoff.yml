@@ -79,9 +79,51 @@ jobs:
 
           echo "PASS: installed versions and pinned givemotion commit match configuration."
 
-      - name: Install givemotion browser
+      - name: Install givemotion Chrome
         working-directory: bakeoff
         run: npx --no-install givemotion install
+
+      - name: Show Chrome path and version
+        id: chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "===== Chrome candidates ====="
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null 2>&1; then
+              p=$(command -v "$c")
+              echo "$c -> $p"
+              "$p" --version || true
+            fi
+          done
+
+          GM_CHROME=$(find "$HOME" -type f \( -name chrome -o -name chrome-headless-shell \) -perm -111 2>/dev/null | head -n 1 || true)
+          if [ -z "$GM_CHROME" ]; then
+            GM_CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)
+          fi
+          if [ -z "$GM_CHROME" ]; then
+            echo "FAIL: no Chrome executable found"
+            exit 1
+          fi
+          echo "selected_chrome=$GM_CHROME"
+          "$GM_CHROME" --version || true
+          echo "chrome_path=$GM_CHROME" >> "$GITHUB_OUTPUT"
+
+      - name: Print givemotion help and validate render flags
+        id: givemotion_help
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --no-install givemotion --help | tee results/givemotion.help.txt
+          for opt in --output --fps --width --height --seed --workers --no-cache --chrome; do
+            if ! grep -Fq "$opt" results/givemotion.help.txt; then
+              echo "FAIL: required render option $opt was not found in actual givemotion --help output"
+              exit 1
+            fi
+            echo "SUPPORTED: $opt"
+          done
+          echo "All options used by the render command were found in actual help."
 
       - name: Generate local Arabic test audio
         working-directory: bakeoff
@@ -91,18 +133,51 @@ jobs:
           ffmpeg -y -i results/test-voice.wav -ar 48000 -ac 2 results/test-voice.m4a
 
       - name: Render givemotion
+        id: givemotion_render
+        continue-on-error: true
         working-directory: bakeoff
+        shell: bash
         run: |
-          /usr/bin/time -v npx --no-install givemotion render fixture.html -o results/givemotion.mp4 --fps 30 --width 1080 --height 1920 --seed 123 --workers 1 --no-cache 2>results/givemotion.time.txt
+          set -o pipefail
+          set +e
+          /usr/bin/time -v -o results/givemotion.time.txt \
+            npx --no-install givemotion render fixture.html \
+              -o results/givemotion.mp4 \
+              --fps 30 \
+              --width 1080 \
+              --height 1920 \
+              --seed 123 \
+              --workers 1 \
+              --no-cache \
+              --chrome "${{ steps.chrome.outputs.chrome_path }}" \
+            2>&1 | tee results/givemotion.log
+          rc=${{PIPESTATUS[0]}}
+          echo "givemotion_exit_code=$rc" | tee -a results/givemotion.log
+          echo "givemotion render exit code: $rc"
+          exit "$rc"
 
       - name: Install HyperFrames browser
         working-directory: bakeoff
         run: npx --no-install hyperframes browser ensure
 
       - name: Render HyperFrames
+        id: hyperframes_render
+        continue-on-error: true
         working-directory: bakeoff
+        shell: bash
         run: |
-          /usr/bin/time -v npx --no-install hyperframes render -c ./fixture.html -o results/hyperframes.mp4 --fps 30 --quality standard 2>results/hyperframes.time.txt
+          set -o pipefail
+          set +e
+          /usr/bin/time -v -o results/hyperframes.time.txt \
+            npx --no-install hyperframes render -c ./fixture.html \
+              -o results/hyperframes.mp4 \
+              --fps 30 \
+              --quality standard \
+            2>&1 | tee results/hyperframes.log
+          rc=${{PIPESTATUS[0]}}
+          echo "hyperframes_exit_code=$rc" | tee -a results/hyperframes.log
+          echo "HyperFrames render exit code: $rc"
+          exit "$rc"
 
       - name: Verify outputs
         run: python3 tools/bakeoff_verify.py
@@ -112,4 +187,50 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: renderer-bakeoff
+          path: bakeoff/results/      - name: Print all bake-off logs
+        if: always()
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          echo "===== results/*.txt ====="
+          for f in results/*.txt; do
+            [ -e "$f" ] || continue
+            echo "===== $f ====="
+            cat "$f"
+          done
+          echo "===== results/*.log ====="
+          for f in results/*.log; do
+            [ -e "$f" ] || continue
+            echo "===== $f ====="
+            cat "$f"
+          done
+
+      - name: Upload bake-off results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderer-bakeoff-results
           path: bakeoff/results/
+          if-no-files-found: warn
+
+      - name: Final bake-off summary
+        if: always()
+        shell: bash
+        env:
+          GIVEMOTION_OUTCOME: ${{ steps.givemotion_render.outcome }}
+          HYPERFRAMES_OUTCOME: ${{ steps.hyperframes_render.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          echo "===== FINAL BAKE-OFF SUMMARY ====="
+          echo "givemotion:   $GIVEMOTION_OUTCOME"
+          echo "hyperframes:  $HYPERFRAMES_OUTCOME"
+          echo "verification: $VERIFY_OUTCOME"
+          failed=0
+          [ "$GIVEMOTION_OUTCOME" = "success" ] || failed=1
+          [ "$HYPERFRAMES_OUTCOME" = "success" ] || failed=1
+          [ "$VERIFY_OUTCOME" = "success" ] || failed=1
+          if [ "$failed" -ne 0 ]; then
+            echo "FAIL: at least one renderer or the output verification failed."
+            exit 1
+          fi
+          echo "PASS: both renderers and output verification succeeded."
