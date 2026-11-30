@@ -58,3 +58,12 @@ test("rejects output paths that escape the project or are not MP4", () => {
   wrongExtension.output.file = "out/video.mov";
   assert.throws(() => createPlan(wrongExtension), /\.mp4/);
 });
+
+test("normalizes Arabic project and scene titles", () => {
+  const project = structuredClone(sample);
+  project.title = "ا\u0654ختبار";
+  project.scenes[0]!.title = "ا\u0654ختبار";
+  const plan = createPlan(project);
+  assert.equal(plan.title, "أختبار");
+  assert.equal(plan.scenes[0]?.title, "أختبار");
+});
