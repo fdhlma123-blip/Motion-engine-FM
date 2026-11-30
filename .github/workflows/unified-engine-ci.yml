@@ -141,7 +141,6 @@ jobs:
           if-no-files-found: error
 
   production-render:
-    if: ${{ hashFiles('projects/**/project.json') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     needs: validate
