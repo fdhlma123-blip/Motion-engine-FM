@@ -36,3 +36,9 @@ test("enables the GPLv3 FFmpeg exporter only when explicitly requested", async (
   assert.match(files["vite.config.ts"]!, /ffmpeg\(\)/);
   assert.match(files["README.md"]!, /GPLv3/);
 });
+
+test("does not silently process scenes assigned to another renderer", async () => {
+  const project = JSON.parse(await readFile(new URL("../examples/arabic-short.json", import.meta.url), "utf8")) as Project;
+  project.scenes[0]!.renderer = "manim";
+  assert.throws(() => generateMotionCanvasProject(project, createPlan(project)), /cannot render/);
+});
