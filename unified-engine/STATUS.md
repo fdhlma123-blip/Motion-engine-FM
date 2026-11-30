@@ -16,7 +16,6 @@
 ## Still outstanding
 - Validate a first production render using the user's real Arabic narration audio and review the finished visual/audio sync.
 - Word-level subtitle animation and timing alignment beyond the provided cue-level timestamps.
-- Word-level subtitle animation and timing alignment beyond the provided cue-level timestamps.
 - Remotion, HyperFrames and Manim renderer adapters.
 
 The browser-render CI smoke test has generated and probed a real 1080x1920 H.264/AAC MP4 using a synthetic 12-second audio fixture. This proves the automated pipeline, but does not replace a production test with the user's actual narration. The Motion Canvas scaffold remains available for editing and optional manual export; its FFmpeg exporter is GPLv3 and intentionally opt-in.
