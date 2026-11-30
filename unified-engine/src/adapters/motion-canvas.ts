@@ -65,7 +65,7 @@ export function generateMotionCanvasProject(project: Project, plan: MotionCanvas
   let cursor = 0;
   plan.scenes.forEach((scene, index) => {
     const name = `${String(index + 1).padStart(2, "0")}-${safeName(scene.id)}`;
-    const cueText = scene.cueIds.map(id => project.cues.find(cue => cue.id === id)?.text ?? "").filter(Boolean).join("\n");
+    const cueText = scene.cueIds.map(id => plan.subtitles.find(cue => cue.id === id)?.text ?? "").filter(Boolean).join("\n");
     const gap = Math.max(0, scene.startMs - cursor);
     if (gap > 0) {
       const gapName = `${String(index + 1).padStart(2, "0")}-gap`;
