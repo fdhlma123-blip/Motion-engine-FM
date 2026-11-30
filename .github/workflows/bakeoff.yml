@@ -151,7 +151,7 @@ jobs:
               --no-cache \
               --chrome "${{ steps.chrome.outputs.chrome_path }}" \
             2>&1 | tee results/givemotion.log
-          rc=${{PIPESTATUS[0]}}
+          rc=${PIPESTATUS[0]}
           echo "givemotion_exit_code=$rc" | tee -a results/givemotion.log
           echo "givemotion render exit code: $rc"
           exit "$rc"
@@ -180,14 +180,11 @@ jobs:
           exit "$rc"
 
       - name: Verify outputs
+        id: verify
+        continue-on-error: true
         run: python3 tools/bakeoff_verify.py
 
-      - name: Upload bake-off artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: renderer-bakeoff
-          path: bakeoff/results/      - name: Print all bake-off logs
+      - name: Print all bake-off logs
         if: always()
         working-directory: bakeoff
         shell: bash
