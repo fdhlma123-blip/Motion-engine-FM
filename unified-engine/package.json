@@ -7,13 +7,15 @@
     "typecheck": "tsc --noEmit",
     "plan": "tsx src/cli.ts",
     "scaffold": "tsx src/scaffold.ts",
+    "render": "tsx src/render.ts",
     "test": "tsx --test test/*.test.ts",
     "check": "npm run typecheck && npm test && npm run plan -- examples/arabic-short.json"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "playwright": "^1.51.0"
   },
   "engines": { "node": ">=22.19" }
 }
