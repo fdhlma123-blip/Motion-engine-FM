@@ -3,15 +3,17 @@ name: Unified Engine CI
 on:
   push:
     branches:
+      - main
       - integration/unified-motion-engine
     paths:
       - "unified-engine/**"
       - ".github/workflows/unified-engine-ci.yml"
-      - ".github/workflows/render-project.yml"
+      - "projects/**"
   pull_request:
     paths:
       - "unified-engine/**"
       - ".github/workflows/unified-engine-ci.yml"
+      - "projects/**"
   workflow_dispatch:
 
 permissions:
@@ -137,3 +139,50 @@ jobs:
             generated/browser-smoke/out/browser-short-001.srt
             generated/browser-smoke/out/browser-short-001.report.json
           if-no-files-found: error
+
+  production-render:
+    if: ${{ hashFiles('projects/**/project.json') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            projects
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          fc-cache -f
+          fc-match "Noto Sans Arabic"
+      - name: Install engine dependencies
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: unified-engine
+        run: npx playwright install --with-deps chromium
+      - name: Render all production projects
+        working-directory: unified-engine
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find ../projects -type f -name project.json | sort)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "No production project JSON files found."
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            echo "Rendering $file"
+            npm run render -- "$file"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-videos-${{ github.run_number }}
+          path: projects/**/out/*
+          if-no-files-found: error
+          retention-days: 30
