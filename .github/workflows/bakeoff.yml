@@ -60,6 +60,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p fonts hyperframes/vendor
+          if [ -s '../assets/fonts/NotoNaskhArabic[wght].ttf' ]; then cp '../assets/fonts/NotoNaskhArabic[wght].ttf' 'fonts/NotoNaskhArabic[wght].ttf'; fi
+          if [ -s '../assets/fonts/Cairo[wght].ttf' ]; then cp '../assets/fonts/Cairo[wght].ttf' 'fonts/Cairo[wght].ttf'; fi
+          if [ -s '../assets/fonts/Inter[opsz,wght].ttf' ]; then cp '../assets/fonts/Inter[opsz,wght].ttf' 'fonts/Inter[opsz,wght].ttf'; fi
           if [ ! -s 'fonts/NotoNaskhArabic[wght].ttf' ]; then
             curl -fL --retry 3 -o 'fonts/NotoNaskhArabic[wght].ttf' 'https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf'
           fi
@@ -218,6 +221,15 @@ jobs:
       - name: Install HyperFrames browser
         working-directory: bakeoff
         run: npx --no-install hyperframes browser ensure
+
+      - name: Validate HyperFrames strict flag
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --no-install hyperframes render --help | tee results/hyperframes.render.help.txt
+          grep -Fq -e "--strict" results/hyperframes.render.help.txt
+          echo "SUPPORTED: HyperFrames render --strict"
 
       - name: HyperFrames lint
         id: hyperframes_lint
