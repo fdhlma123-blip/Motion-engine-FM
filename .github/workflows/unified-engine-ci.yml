@@ -7,6 +7,7 @@ on:
     paths:
       - "unified-engine/**"
       - ".github/workflows/unified-engine-ci.yml"
+      - ".github/workflows/render-project.yml"
   pull_request:
     paths:
       - "unified-engine/**"
