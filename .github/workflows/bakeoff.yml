@@ -2,6 +2,12 @@ name: Renderer Bake-off
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "bakeoff/**"
+      - "tools/bakeoff_verify.py"
+      - ".github/workflows/bakeoff.yml"
+      - "docs/research/BAKEOFF.md"
 
 permissions:
   contents: read
@@ -12,35 +18,99 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      - name: Set Node.js version
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+          cache: npm
+          cache-dependency-path: bakeoff/package-lock.json
+
       - name: Install system tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng jq time
-      - name: Install exact renderer versions
+
+      - name: Query npm registry versions
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          mkdir -p results/npm-registry
+          set +e
+          for pkg in givemotion hyperframes @hyperframes/core @hyperframes/engine @hyperframes/producer; do
+            safe=$(printf '%s' "$pkg" | tr '/@' '__')
+            echo "===== npm view $pkg versions --json ====="
+            npm view "$pkg" versions --json >"results/npm-registry/$safe.stdout.json" 2>"results/npm-registry/$safe.stderr.txt"
+            rc=$?
+            echo "exit_code=$rc"
+            echo "--- stdout ---"
+            cat "results/npm-registry/$safe.stdout.json"
+            echo "--- stderr ---"
+            cat "results/npm-registry/$safe.stderr.txt"
+            echo
+          done
+          exit 0
+
+      - name: Install exact renderer sources
         working-directory: bakeoff
         run: |
           npm install --ignore-scripts --no-audit --no-fund
-          npx givemotion@0.1.7 install
+
+      - name: Print and enforce installed renderer versions
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "===== installed package versions ====="
+          npm ls givemotion hyperframes --depth=0
+          GIV_VERSION=$(node -p "require('./node_modules/givemotion/package.json').version")
+          HF_VERSION=$(node -p "require('./node_modules/hyperframes/package.json').version")
+          echo "givemotion_version=$GIV_VERSION"
+          echo "hyperframes_version=$HF_VERSION"
+          echo "expected_givemotion_version=0.1.7"
+          echo "expected_givemotion_commit=39ebedfb175d6474eb1c3c9a20e4702460e895a0"
+          echo "expected_hyperframes_version=0.10.2"
+
+          test "$GIV_VERSION" = "0.1.7" || { echo "FAIL: givemotion version mismatch"; exit 1; }
+          test "$HF_VERSION" = "0.10.2" || { echo "FAIL: hyperframes version mismatch"; exit 1; }
+
+          grep -q "39ebedfb175d6474eb1c3c9a20e4702460e895a0" package-lock.json || {
+            echo "FAIL: package-lock does not contain the pinned givemotion GitHub commit";
+            exit 1;
+          }
+
+          echo "PASS: installed versions and pinned givemotion commit match configuration."
+
+      - name: Install givemotion browser
+        working-directory: bakeoff
+        run: npx --no-install givemotion install
+
       - name: Generate local Arabic test audio
         working-directory: bakeoff
         run: |
           mkdir -p results
           espeak-ng -v ar -s 145 -w results/test-voice.wav "هذا اختبار عربي مشكل مع English و123 ثم تبدأ الشبكة بالحركة"
           ffmpeg -y -i results/test-voice.wav -ar 48000 -ac 2 results/test-voice.m4a
+
       - name: Render givemotion
         working-directory: bakeoff
         run: |
-          /usr/bin/time -v npx givemotion@0.1.7 render fixture.html -o results/givemotion.mp4 --fps 30 --width 1080 --height 1920 --seed 123 --workers 1 --no-cache 2>results/givemotion.time.txt
+          /usr/bin/time -v npx --no-install givemotion render fixture.html -o results/givemotion.mp4 --fps 30 --width 1080 --height 1920 --seed 123 --workers 1 --no-cache 2>results/givemotion.time.txt
+
       - name: Install HyperFrames browser
         working-directory: bakeoff
-        run: npx hyperframes@0.10.2 browser ensure
+        run: npx --no-install hyperframes browser ensure
+
       - name: Render HyperFrames
         working-directory: bakeoff
         run: |
-          /usr/bin/time -v npx hyperframes@0.10.2 render -c ./fixture.html -o results/hyperframes.mp4 --fps 30 --quality standard 2>results/hyperframes.time.txt
+          /usr/bin/time -v npx --no-install hyperframes render -c ./fixture.html -o results/hyperframes.mp4 --fps 30 --quality standard 2>results/hyperframes.time.txt
+
       - name: Verify outputs
         run: python3 tools/bakeoff_verify.py
+
       - name: Upload bake-off artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: renderer-bakeoff
