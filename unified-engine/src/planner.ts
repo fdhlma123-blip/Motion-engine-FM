@@ -60,6 +60,7 @@ export function createPlan(project: Project) {
     assert(RENDERERS.has(renderer), "Unsupported renderer: " + renderer);
     return {
       ...scene,
+      title: project.language === "ar" ? normalizeArabic(scene.title) : scene.title,
       startMs: Math.min(...linked.map(c => c.startMs)),
       endMs: Math.max(...linked.map(c => c.endMs)),
       resolvedRenderer: renderer
@@ -73,7 +74,7 @@ export function createPlan(project: Project) {
 
   return {
     projectId: project.id,
-    title: project.title,
+    title: project.language === "ar" ? normalizeArabic(project.title) : project.title,
     language: project.language,
     durationMs: project.narration.durationMs,
     format: project.format,
