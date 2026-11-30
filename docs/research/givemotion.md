@@ -1,21 +1,21 @@
-# givemotion — preliminary audit
+# givemotion — verified audit
 
-- Repository: https://github.com/givemotion/givemotion
-- Sources read: README.md, package.json, LICENSE, upstream project research/architecture summary.
-- Confidence: high for declared MIT license, runtime and documented render pipeline; medium for benchmark claims (upstream-reported, not independently reproduced).
+Files inspected: README.md, LICENSE, package.json, src/cli.js, src/api.js, src/runtime/runtime.js.
 
-## Findings
-- MIT-licensed, independent project. Current package.json read: version 0.1.7, Node >=20, zero npm runtime dependencies. README describes one-file HTML/CSS/JS authoring, local Chrome and FFmpeg rendering, no account, no cloud service and no usage telemetry.
-- Pipeline: local server/runtime -> headless Chrome with virtual clock and deterministic frame capture -> FFmpeg workers encode short chunks -> concat and audio mix. It supports word-timed captions or SRT input, portrait shorts, camera paths, charts, shapes, particles and UI demos.
-- README reports a CPU-only Linux cloud test at 1080p/30fps/300 frames on a 2-CPU machine. This is an upstream benchmark, not our own result. README also notes heavy 3D/filter pages can be slow without GPU.
-- No voice engine built in; documented workflow can consume externally generated voice and word timestamps. Chrome and FFmpeg have separate licenses and are installed separately. Bundled fonts are stated to be OFL and listed in THIRD_PARTY_NOTICES.
-- Strong fit for no-API, CPU-only GitHub Actions; unlike HyperFrames, no cloud service or account is required by the documented local renderer.
+## Verified
+- Exact LICENSE is MIT, copyright 2026 Leonardo Grigorio and contributors.
+- package.json is version 0.1.7, MIT, Node >=20, with zero npm runtime dependencies.
+- CLI exposes render, still, check, snapshot, review, inspect, audio, captions, words, analyze and bench.
+- Runtime implements a virtual clock and replaces Date, performance.now, timers, requestAnimationFrame and Math.random with deterministic controls. This is strong source-level evidence for seekable deterministic frame state when a composition follows the runtime contract.
+- CLI supports seed, fps, width, height, workers, capture, chrome and MP4 output.
+- README requires Chrome and FFmpeg and documents local installation; no hosted account or API key is required by the documented local render path.
+
+## Not proven yet
+- Our GitHub Actions 1080x1920/30fps render time and peak RSS: **غير مقاس**.
+- Arabic shaping, RTL, diacritics and mixed Arabic/English/digits: **غير مقاس**.
+- Two clean-run byte-identical MP4 output: **غير مقاس**. Deterministic frame state is supported by source, but container bytes may still vary with encoder/build metadata.
+- Full transitive license audit of Chrome, FFmpeg and bundled/generated assets: **غير مكتمل**.
+- Published upstream CPU benchmark is upstream evidence, not our measurement.
 
 ## Decision
-**Promote to leading core-renderer candidate for a small proof-of-concept; keep HyperFrames as the comparison candidate.** Use givemotion as a dependency initially (MIT), not a source-copy, unless the prototype proves its API insufficient. Do not assume its upstream benchmark or deterministic guarantees without reproducing them in our workflow.
-
-## Risks / open checks
-- Inspect src/runtime, CLI renderer, worker pool, caption parser and bundled fonts before adopting.
-- Reproduce its CPU benchmark on GitHub Actions at 1080x1920/30fps and 45–120 seconds.
-- Verify Arabic shaping, RTL, mixed Latin/Arabic and diacritics with local OFL fonts.
-- Validate all third-party notices and any generated/packaged browser artifacts.
+Keep as a bake-off candidate. Dependency-first; do not vendor source. Pin the exact release if selected.
