@@ -24,6 +24,10 @@ jobs:
         working-directory: unified-engine
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
       - uses: actions/setup-node@v4
         with:
           node-version: "22.19"
@@ -35,6 +39,10 @@ jobs:
     needs: validate
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
       - uses: actions/setup-node@v4
         with:
           node-version: "22.19"
@@ -61,6 +69,10 @@ jobs:
     needs: validate
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
       - uses: actions/setup-node@v4
         with:
           node-version: "22.19"
@@ -84,9 +96,14 @@ jobs:
 
   browser-mp4-render-smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: validate
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
       - uses: actions/setup-node@v4
         with:
           node-version: "22.19"
