@@ -1,13 +1,14 @@
 {
-  "name":"motion-engine-fm-bakeoff",
-  "private":true,
-  "version":"0.0.1",
-  "scripts":{
-    "render:givemotion":"givemotion render fixture.html -o results/givemotion.mp4 --fps 30 --width 1080 --height 1920 --seed 123 --workers 1 --no-cache",
-    "render:hyperframes":"hyperframes render -c ./fixture.html -o results/hyperframes.mp4 --fps 30 --quality standard"
+  "name": "motion-engine-fm-bakeoff",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "render:givemotion": "givemotion render fixture.html -o results/givemotion.mp4 --fps 30 --width 1080 --height 1920 --seed 123 --workers 1 --no-cache",
+    "render:hyperframes": "hyperframes render -c ./fixture.html -o results/hyperframes.mp4 --fps 30 --quality standard"
   },
-  "devDependencies":{
-    "givemotion":"github:givemotion/givemotion#39ebedfb175d6474eb1c3c9a20e4702460e895a0",
-    "hyperframes":"0.10.2"
+  "devDependencies": {
+    "givemotion": "github:givemotion/givemotion#39ebedfb175d6474eb1c3c9a20e4702460e895a0",
+    "hyperframes": "0.10.2",
+    "gsap": "3.14.2"
   }
 }
