@@ -42,6 +42,8 @@ export default makeScene2D(function* (view) {
 `;
 }
 export function generateMotionCanvasProject(project: Project, plan: MotionCanvasPlan, options: MotionCanvasOptions = {}): GeneratedFiles {
+  const unsupported = plan.scenes.find(scene => scene.resolvedRenderer !== "motion-canvas");
+  if (unsupported) throw new Error(`Motion Canvas adapter cannot render scene "${unsupported.id}" with renderer "${unsupported.resolvedRenderer}"`);
   const files: GeneratedFiles = {};
   const imports: string[] = [];
   const scenes: string[] = [];
