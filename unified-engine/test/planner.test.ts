@@ -49,3 +49,12 @@ test("rejects overlapping planned scenes", () => {
   project.cues[1]!.startMs = 2500;
   assert.throws(() => createPlan(project), /overlap/);
 });
+
+test("rejects output paths that escape the project or are not MP4", () => {
+  const traversal = structuredClone(sample);
+  traversal.output.file = "../outside.mp4";
+  assert.throws(() => createPlan(traversal), /stay within/);
+  const wrongExtension = structuredClone(sample);
+  wrongExtension.output.file = "out/video.mov";
+  assert.throws(() => createPlan(wrongExtension), /\.mp4/);
+});
