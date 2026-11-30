@@ -1,0 +1,2459 @@
+{
+ "name": "demo",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "background": "#000000",
+ "voice": {
+  "speaker": "Ryan",
+  "seed": 7,
+  "style": "Deep, calm, premium brand-film narrator. Unhurried, warm and confident, with a quiet sense of wonder. Natural and human, never robotic."
+ },
+ "music": {
+  "volume": 0.22,
+  "duck": 0.4,
+  "snap": true
+ },
+ "captions": true,
+ "captionStyle": {
+  "variant": "premium",
+  "size": 40,
+  "accent": "#E9C27A"
+ },
+ "tags": {
+  "total": 106,
+  "accent": "#E9C27A"
+ },
+ "overlays": [
+  {
+   "motion": "film-look",
+   "props": {
+    "overlay": true,
+    "grain": 0.045,
+    "vignette": 0.16,
+    "flare": false,
+    "letterbox": "off",
+    "weave": 0,
+    "push": 0,
+    "fringe": 0,
+    "bloom": 0
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "motion": "terrain-build-3d",
+   "min": 150,
+   "props": {
+    "showCode": false,
+    "showTitle": false,
+    "stageFrames": 26,
+    "flybyFrames": 160
+   },
+   "offset": 262,
+   "transition": {
+    "type": "fade"
+   },
+   "say": "Every story you have ever loved is made of *motion.*",
+   "music": {
+    "file": "music/cinematic-promo.mp3",
+    "volume": 0.26,
+    "start": 0
+   },
+   "snap": false
+  },
+  {
+   "motion": "aurora",
+   "min": 58,
+   "props": {
+    "pixelSize": 0
+   },
+   "offset": 40,
+   "transition": {
+    "type": "cut"
+   },
+   "say": "Light.",
+   "pad": 8
+  },
+  {
+   "motion": "depth-descent",
+   "min": 58,
+   "props": {
+    "hud": false,
+    "ruler": false
+   },
+   "offset": 250,
+   "transition": {
+    "type": "cut"
+   },
+   "say": "Depth.",
+   "pad": 8
+  },
+  {
+   "motion": "flock",
+   "min": 58,
+   "props": {},
+   "offset": 70,
+   "transition": {
+    "type": "cut"
+   },
+   "say": "Life.",
+   "pad": 8
+  },
+  {
+   "motion": "box-bot",
+   "min": 64,
+   "props": {
+    "style": "clean"
+   },
+   "offset": 66,
+   "transition": {
+    "type": "cut"
+   },
+   "say": "And *character.*",
+   "pad": 10
+  },
+  {
+   "motion": "giant-eye-reveal",
+   "min": 9,
+   "props": {},
+   "offset": 52,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": [
+    {
+     "file": "sfx/riserbig.mp3",
+     "at": 0,
+     "volume": 0.28
+    }
+   ]
+  },
+  {
+   "motion": "wireframe-build",
+   "min": 9,
+   "props": {},
+   "offset": 200,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "fireworks",
+   "min": 9,
+   "props": {},
+   "offset": 66,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "comic-burst",
+   "min": 9,
+   "props": {},
+   "offset": 18,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "dot-matrix",
+   "min": 9,
+   "props": {
+    "src": "demo/owl.jpg"
+   },
+   "offset": 60,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "neon-sign",
+   "min": 9,
+   "props": {
+    "lines": [
+     {
+      "text": "MOTION",
+      "color": "#f59ac4",
+      "glow": "#be5b80"
+     },
+     {
+      "text": "open late",
+      "color": "#8be9ff",
+      "glow": "#2f9fc9",
+      "font": "hand"
+     }
+    ]
+   },
+   "offset": 80,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "origami-fold",
+   "min": 9,
+   "props": {},
+   "offset": 200,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "petal-bloom",
+   "min": 9,
+   "props": {
+    "style": "radial"
+   },
+   "offset": 70,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "city-skyline",
+   "min": 9,
+   "props": {},
+   "offset": 160,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "walker-world-scroll",
+   "min": 9,
+   "props": {},
+   "offset": 180,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "iso-blocks-3d",
+   "min": 9,
+   "props": {},
+   "offset": 100,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "motion": "zoom-tunnel",
+   "min": 9,
+   "props": {
+    "word": "MOTION",
+    "subtitle": ""
+   },
+   "offset": 100,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false,
+   "sfx": []
+  },
+  {
+   "layers": [
+    {
+     "motion": "starfield-night",
+     "props": {
+      "grass": false,
+      "shootingStar": false,
+      "moon": false
+     }
+    },
+    {
+     "motion": "blur-in-title",
+     "from": 4,
+     "props": {
+      "title": "OPUS MOTION",
+      "subtitle": "a library of motion graphics",
+      "swapTo": null,
+      "backdrop": "none",
+      "background": "transparent",
+      "size": 110,
+      "tracking": 0.5,
+      "subtitleColor": "#B8B2A6"
+     }
+    },
+    {
+     "motion": "embers",
+     "props": {
+      "mode": "motes",
+      "background": "transparent",
+      "count": 22
+     },
+     "blend": "screen",
+     "opacity": 0.8
+    }
+   ],
+   "min": 150,
+   "say": "This is Opus Motion. Over a hundred motions, ready for anything you make.",
+   "transition": {
+    "type": "whiteout",
+    "variant": "burnout"
+   },
+   "sfx": [
+    {
+     "file": "sfx/finalhit.mp3",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "captionPosition": "bottom"
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "01",
+     "title": "MOTION",
+     "subtitle": "— how things fall, ease and follow through."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter one. Motion.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "bands"
+   },
+   "music": {
+    "file": "music/inspiring.mp3",
+    "volume": 0.22,
+    "start": 0
+   }
+  },
+  {
+   "motion": "bouncing-ball",
+   "min": 110,
+   "props": {
+    "hud": false
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "easing-graph",
+   "min": 110,
+   "props": {
+    "hud": false
+   },
+   "offset": 20,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "onion-skin-arc",
+   "min": 110,
+   "props": {
+    "hud": false
+   },
+   "offset": 30,
+   "transition": {
+    "type": "push-blur"
+   },
+   "tag": true
+  },
+  {
+   "motion": "ribbon-trail",
+   "min": 120,
+   "props": {
+    "hud": false
+   },
+   "offset": 10,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "rose-curve-trace",
+   "min": 110,
+   "props": {
+    "number": "",
+    "title": ""
+   },
+   "offset": 34,
+   "transition": {
+    "type": "ripple"
+   },
+   "tag": true
+  },
+  {
+   "motion": "flat-to-3d-sphere",
+   "min": 120,
+   "props": {
+    "hud": false
+   },
+   "offset": 40,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "speed-lines",
+   "min": 80,
+   "props": {},
+   "transition": {
+    "type": "iris"
+   },
+   "tag": true
+  },
+  {
+   "motion": "eyes-blink",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "say": "Until something opens its *eyes.*",
+   "tag": true
+  },
+  {
+   "motion": "blob-mascot",
+   "min": 130,
+   "props": {},
+   "offset": 20,
+   "transition": {
+    "type": "bands",
+    "variant": "center"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "02",
+     "title": "FORM",
+     "subtitle": "— lines become geometry, geometry starts to grow."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter two. Form.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "wipe"
+   }
+  },
+  {
+   "motion": "line-draw-on",
+   "min": 120,
+   "props": {
+    "caption": ""
+   },
+   "offset": 30,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "compass-construct",
+   "min": 120,
+   "props": {},
+   "offset": 20,
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "hex-comb-build",
+   "min": 120,
+   "props": {},
+   "offset": 50,
+   "transition": {
+    "type": "spiral"
+   },
+   "tag": true
+  },
+  {
+   "motion": "gears",
+   "min": 100,
+   "props": {},
+   "offset": 10,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "cell-division",
+   "min": 100,
+   "props": {
+    "showCount": false
+   },
+   "offset": 10,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "branch-grow",
+   "min": 110,
+   "props": {
+    "label": "one idea",
+    "sublabel": "a thousand connections"
+   },
+   "offset": 20,
+   "transition": {
+    "type": "xray"
+   },
+   "tag": true
+  },
+  {
+   "motion": "metaball-heatmap",
+   "min": 100,
+   "props": {},
+   "offset": 10,
+   "transition": {
+    "type": "blob"
+   },
+   "tag": true
+  },
+  {
+   "motion": "petal-bloom",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "sprout-grow",
+   "min": 110,
+   "props": {},
+   "offset": 20,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "heart-draw-fill",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "tear"
+   },
+   "tag": true
+  },
+  {
+   "motion": "origami-fold",
+   "min": 170,
+   "props": {},
+   "offset": 60,
+   "transition": {
+    "type": "cut"
+   },
+   "say": "And a flat sheet becomes a *crane.*",
+   "tag": true
+  },
+  {
+   "motion": "sonar-ping",
+   "min": 120,
+   "props": {
+    "windowImages": [
+     "demo/koi.jpg",
+     "demo/owl.jpg",
+     "demo/jellyfish.jpg"
+    ],
+    "pingEvery": 40
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "call-response",
+   "min": 150,
+   "props": {},
+   "offset": 40,
+   "transition": {
+    "type": "zoom"
+   },
+   "tag": true
+  },
+  {
+   "motion": "pair-field",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "swimmers-converge",
+   "min": 120,
+   "props": {
+    "label": "many paths",
+    "finalLabel": "one destination"
+   },
+   "offset": 10,
+   "transition": {
+    "type": "flash"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "03",
+     "title": "WORLDS",
+     "subtitle": "— weather, light and time."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter three. Worlds.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "push-blur"
+   },
+   "music": {
+    "file": "music/underwater.mp3",
+    "volume": 0.2,
+    "start": 4
+   }
+  },
+  {
+   "motion": "parallax-landscape",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "flock",
+   "min": 110,
+   "props": {},
+   "offset": 40,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "topdown-terrain",
+   "min": 140,
+   "props": {},
+   "transition": {
+    "type": "wave",
+    "variant": "lines"
+   },
+   "tag": true
+  },
+  {
+   "motion": "flow-lines",
+   "min": 90,
+   "props": {
+    "mode": "heat"
+   },
+   "offset": 10,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "insect-flight",
+   "min": 100,
+   "props": {},
+   "offset": 10,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "falling-petals",
+   "min": 90,
+   "props": {},
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "grass-field",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "sun-rise-set",
+   "min": 120,
+   "props": {},
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "time-of-day-grade",
+   "min": 150,
+   "props": {},
+   "offset": 20,
+   "transition": {
+    "type": "storm"
+   },
+   "tag": true
+  },
+  {
+   "motion": "rain",
+   "min": 90,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "lightning-flash",
+   "min": 110,
+   "props": {},
+   "offset": 15,
+   "transition": {
+    "type": "whiteout",
+    "variant": "blizzard"
+   },
+   "tag": true
+  },
+  {
+   "motion": "snowfall",
+   "min": 90,
+   "props": {},
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "starfield-night",
+   "min": 90,
+   "props": {},
+   "offset": 20,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "aurora",
+   "min": 100,
+   "props": {
+    "pixelSize": 0
+   },
+   "offset": 30,
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "embers",
+   "min": 90,
+   "props": {
+    "count": 320,
+    "size": 1.3
+   },
+   "offset": 30,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "curl-flow",
+   "min": 90,
+   "props": {},
+   "offset": 10,
+   "transition": {
+    "type": "storm",
+    "variant": "watercolor"
+   },
+   "tag": true
+  },
+  {
+   "motion": "city-skyline",
+   "min": 150,
+   "props": {},
+   "offset": 30,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "fireworks",
+   "min": 130,
+   "props": {},
+   "transition": {
+    "type": "dots",
+    "variant": "bokeh"
+   },
+   "say": "And the whole city *celebrates.*",
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/boom.mp3",
+     "at": 20,
+     "volume": 0.22
+    }
+   ]
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "04",
+     "title": "THE DEEP",
+     "subtitle": "— below the surface."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter four. The deep.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "wave"
+   },
+   "music": {
+    "file": "music/tension-documentary.mp3",
+    "volume": 0.2,
+    "start": 0
+   }
+  },
+  {
+   "motion": "caustics-godrays",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "bubbles",
+   "min": 90,
+   "props": {
+    "mode": "rising"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "fish-school",
+   "min": 130,
+   "props": {},
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "depth-descent",
+   "min": 220,
+   "props": {},
+   "offset": 40,
+   "transition": {
+    "type": "fade"
+   },
+   "say": "Past the reach of sunlight, something is *watching.*",
+   "tag": true
+  },
+  {
+   "motion": "giant-eye-reveal",
+   "min": 128,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/braam.mp3",
+     "at": 10,
+     "volume": 0.28
+    }
+   ]
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "05",
+     "title": "CHARACTERS",
+     "subtitle": "— they react, break things, and fix them."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter five. Characters.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "strip"
+   },
+   "music": {
+    "file": "music/epic-action.mp3",
+    "volume": 0.2,
+    "start": 0
+   }
+  },
+  {
+   "motion": "box-bot",
+   "min": 180,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "emote-pop",
+   "min": 120,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "scribble-ball",
+   "min": 85,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "smoke-puffs",
+   "min": 100,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "sparkle-burst",
+   "min": 64,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/sparkle.mp3",
+     "at": 34,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "motion": "electric-arcs",
+   "min": 85,
+   "props": {},
+   "transition": {
+    "type": "glitch"
+   },
+   "tag": true
+  },
+  {
+   "motion": "comic-burst",
+   "min": 130,
+   "props": {},
+   "transition": {
+    "type": "bar",
+    "variant": "black"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/impact.mp3",
+     "at": 12,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "motion": "star-glint",
+   "min": 85,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/ding.mp3",
+     "at": 14,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "motion": "confetti-burst",
+   "min": 95,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/pop.mp3",
+     "at": 18,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "motion": "crowd-bob",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "tear"
+   },
+   "tag": true
+  },
+  {
+   "motion": "walker-world-scroll",
+   "min": 330,
+   "props": {
+    "speed": 0.62,
+    "stopFrames": 18
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "say": "Walk through the whole *history* of art.",
+   "tag": true
+  },
+  {
+   "motion": "sign-drop",
+   "min": 110,
+   "props": {
+    "text": "Now Showing",
+    "subtext": "every motion"
+   },
+   "transition": {
+    "type": "page-turn"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "06",
+     "title": "IMAGES",
+     "subtitle": "— any picture, in any look."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter six. Images.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "bar"
+   }
+  },
+  {
+   "motion": "ken-burns",
+   "min": 110,
+   "props": {
+    "src": "demo/lighthouse.jpg",
+    "punchAt": -1,
+    "focus": [
+     0.3,
+     0.32
+    ],
+    "rate": 3
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "duotone",
+   "min": 100,
+   "props": {
+    "src": "demo/koi.jpg",
+    "at": 18
+   },
+   "offset": 8,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "dot-matrix",
+   "min": 110,
+   "props": {
+    "src": "demo/owl.jpg"
+   },
+   "transition": {
+    "type": "dots"
+   },
+   "tag": true
+  },
+  {
+   "motion": "pixel-dither",
+   "min": 100,
+   "props": {
+    "src": "demo/lantern.jpg"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "comic-halftone",
+   "min": 100,
+   "props": {
+    "src": "demo/city.jpg"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "glass-pane-grid",
+   "min": 110,
+   "props": {
+    "src": "demo/jellyfish.jpg"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "xray-scan",
+   "min": 110,
+   "props": {
+    "src": "demo/whale.jpg"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "glitch-image",
+   "min": 100,
+   "props": {
+    "src": "demo/desert.jpg"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "film-look",
+   "min": 100,
+   "props": {
+    "src": "demo/lighthouse.jpg",
+    "flareX": 0.27,
+    "flareY": 0.2
+   },
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "light-sweep",
+   "min": 120,
+   "props": {},
+   "transition": {
+    "type": "whiteout"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "07",
+     "title": "DATA & INTERFACES",
+     "subtitle": "— numbers, maps and screens that explain themselves."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter seven. Data and interfaces.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "slide"
+   },
+   "music": {
+    "file": "music/cinematic-promo.mp3",
+    "volume": 0.2,
+    "start": 30
+   }
+  },
+  {
+   "motion": "number-counter",
+   "min": 110,
+   "props": {
+    "keyframes": [
+     [
+      0,
+      0
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      70,
+      96
+     ],
+     [
+      96,
+      104
+     ],
+     [
+      110,
+      104
+     ]
+    ],
+    "label": "MOTIONS",
+    "unit": "",
+    "readouts": [],
+    "size": 320
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "iso-bar-chart",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "live-chart",
+   "min": 120,
+   "props": {
+    "title": "growth",
+    "xLabel": "wk",
+    "yLabel": "k",
+    "readout": "wk 1 → wk 12 · 3.4k users"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "map-route",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "page-turn",
+    "variant": "roll"
+   },
+   "tag": true
+  },
+  {
+   "motion": "science-reticle",
+   "min": 130,
+   "props": {
+    "labels": [
+     "sample · 0.4 mm",
+     "outer membrane"
+    ],
+    "scaleLabel": "100 µm"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "callout-labels",
+   "min": 120,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "chat-bubbles",
+   "min": 180,
+   "props": {
+    "messages": [
+     {
+      "text": "can you make our launch film?",
+      "kind": "user"
+     },
+     {
+      "text": "On it! Picking motions now.",
+      "kind": "reply"
+     },
+     {
+      "text": "aurora + neon title",
+      "kind": "chip"
+     },
+     {
+      "text": "love the deep-sea dive",
+      "kind": "comment"
+     },
+     {
+      "text": "add confetti at the end",
+      "kind": "chip"
+     },
+     {
+      "text": "looks premium",
+      "kind": "comment"
+     },
+     {
+      "text": "make a vertical cut too",
+      "kind": "chip"
+     },
+     {
+      "text": "Launch day!",
+      "kind": "speech"
+     }
+    ],
+    "thoughtCaption": "…and ship it tomorrow",
+    "verdict": "APPROVED: ready to launch"
+   },
+   "transition": {
+    "type": "slide"
+   },
+   "tag": true
+  },
+  {
+   "motion": "sms-thread",
+   "min": 150,
+   "props": {
+    "kicker": "INSTANT REPLY",
+    "title": "Answers\nin seconds",
+    "contact": "New message",
+    "contactSub": "Mobile · just now",
+    "messages": [
+     {
+      "text": "Missed call · 2:14 pm",
+      "from": "alert"
+     },
+     {
+      "text": "Sorry we missed you! How can we help?",
+      "from": "us",
+      "tag": "Sent automatically"
+     },
+     {
+      "text": "Can you film our launch on Friday?",
+      "from": "them"
+     },
+     {
+      "text": "Yes! Booking you in for 10am.",
+      "from": "us"
+     }
+    ],
+    "badge": "Booked: Fri 10am"
+   },
+   "transition": {
+    "type": "flip"
+   },
+   "tag": true
+  },
+  {
+   "motion": "card-fan",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "browser-mockup",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "split-compare",
+   "min": 140,
+   "props": {
+    "headline": "Same scene, two looks",
+    "subheadline": "Line art on the left, full colour on the right.",
+    "footnote": "",
+    "left": {
+     "label": "Line art",
+     "color": "#e8af78",
+     "desc": "Every edge traced",
+     "stat": "",
+     "src": "",
+     "style": "lines"
+    },
+    "right": {
+     "label": "Full colour",
+     "color": "#76c8fb",
+     "desc": "Light, colour and atmosphere",
+     "stat": "",
+     "src": "",
+     "style": "color"
+    }
+   },
+   "offset": 24,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "panel-triptych",
+   "min": 160,
+   "props": {
+    "title": "Three moments, one story"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "perspective-grid",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "diagonal"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "08",
+     "title": "SYSTEMS",
+     "subtitle": "— drawn as blueprints."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter eight. Systems.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "clock"
+   }
+  },
+  {
+   "motion": "hud-chrome",
+   "min": 130,
+   "props": {
+    "title": "",
+    "subtitle": "",
+    "headerRight": "LIVE",
+    "counterLabel": "SCENE",
+    "counter": "08",
+    "chapters": [
+     {
+      "label": "Motion",
+      "code": "ease = cubic-bezier(0.16, 1, 0.3, 1)"
+     },
+     {
+      "label": "Form",
+      "code": "path.draw(t)"
+     },
+     {
+      "label": "Worlds",
+      "code": "sky.grade(t)"
+     },
+     {
+      "label": "Type",
+      "code": "words.rise(t)"
+     }
+    ]
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "tagCorner": "top-left"
+  },
+  {
+   "motion": "era-dial",
+   "min": 140,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "radial-blueprint",
+   "min": 150,
+   "props": {
+    "categories": [
+     "MOTION",
+     "FORM",
+     "WORLDS",
+     "TYPE",
+     "DATA"
+    ],
+    "centerLabel": "OPUS"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "powers-of-ten",
+   "min": 130,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "zoom-tunnel",
+   "min": 140,
+   "props": {
+    "word": "DIMENSION",
+    "subtitle": "AND NOW"
+   },
+   "transition": {
+    "type": "flash",
+    "variant": "plain"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "09",
+     "title": "DIMENSION",
+     "subtitle": "— real 3D, rendered live."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter nine. A third dimension.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "zoom"
+   },
+   "music": {
+    "file": "music/epic-cinematic-intense.mp3",
+    "volume": 0.2,
+    "start": 0
+   }
+  },
+  {
+   "motion": "terrain-build-3d",
+   "min": 200,
+   "props": {
+    "showCode": false,
+    "showTitle": false,
+    "stageFrames": 24,
+    "flyby": false
+   },
+   "offset": 20,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "wireframe-build",
+   "min": 180,
+   "props": {},
+   "offset": 40,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "plan-tilt",
+   "min": 200,
+   "props": {},
+   "offset": 30,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "pointcloud-orbit",
+   "min": 170,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "iso-blocks-3d",
+   "min": 160,
+   "props": {},
+   "transition": {
+    "type": "fade"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "10",
+     "title": "TYPE",
+     "subtitle": "— words that move like everything else."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "Chapter ten. Type.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "bands"
+   }
+  },
+  {
+   "motion": "kinetic-captions",
+   "min": 95,
+   "props": {
+    "lines": [
+     "Words *punch*",
+     "right on the *beat.*"
+    ],
+    "framesPerLine": 46,
+    "highlightColor": "#C9A253",
+    "background": "#0A0B0E"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "blur-in-title",
+   "min": 120,
+   "props": {
+    "title": "IN FOCUS",
+    "subtitle": "titles that sharpen out of the dark",
+    "swapTo": null,
+    "backdrop": "ink"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 150,
+   "props": {
+    "variant": "stack",
+    "lines": [
+     {
+      "numeral": "108",
+      "word": "MOTIONS."
+     },
+     {
+      "numeral": "33",
+      "word": "TRANSITIONS."
+     },
+     {
+      "numeral": "1",
+      "word": "LIBRARY."
+     }
+    ],
+    "sideCopy": [
+     "Every frame in this film",
+     "is a motion you can reuse."
+    ],
+    "sideMono": [
+     "16:9 · 1:1 · 9:16",
+     "VIDEO · WEB · APPS"
+    ],
+    "background": "#F2EEE6"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "stamp-slam",
+   "min": 130,
+   "props": {
+    "lines": [
+     "OPUS",
+     "MOTION"
+    ],
+    "preTitle": "Approved for",
+    "keyword": "LAUNCH"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/impact.mp3",
+     "at": 36,
+     "volume": 0.28
+    }
+   ]
+  },
+  {
+   "motion": "chapter-header",
+   "min": 130,
+   "props": {
+    "stages": [
+     {
+      "title": "INTRO",
+      "subtitle": "set the scene"
+     },
+     {
+      "title": "BUILD",
+      "subtitle": "tell the story"
+     },
+     {
+      "title": "REVEAL",
+      "subtitle": "land the idea"
+     }
+    ],
+    "stageFrames": 42,
+    "total": 3
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "story-caption-box",
+   "min": 140,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "neon-sign",
+   "min": 130,
+   "props": {
+    "lines": [
+     {
+      "text": "MOTION",
+      "color": "#f59ac4",
+      "glow": "#be5b80"
+     },
+     {
+      "text": "open late",
+      "color": "#8be9ff",
+      "glow": "#2f9fc9",
+      "font": "hand"
+     }
+    ]
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/hum.mp3",
+     "at": 16,
+     "volume": 0.18
+    }
+   ]
+  },
+  {
+   "motion": "handwrite-on",
+   "min": 110,
+   "props": {
+    "lines": [
+     {
+      "text": "opus motion",
+      "color": "#2B74C5"
+     },
+     {
+      "text": "library",
+      "color": "#C8363A"
+     }
+    ]
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true
+  },
+  {
+   "motion": "typewriter-code",
+   "min": 130,
+   "props": {
+    "title": "motion.ts",
+    "lines": [
+     "// every motion is a function of time",
+     "const t = frame / fps;",
+     "const y = ease.out(t) * height;",
+     "render(<Motion y={y} />);"
+    ]
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "tag": true,
+   "sfx": [
+    {
+     "file": "sfx/typing.mp3",
+     "at": 10,
+     "volume": 0.15
+    }
+   ]
+  },
+  {
+   "motion": "mask-rise-title",
+   "min": 84,
+   "props": {
+    "variant": "chapter",
+    "chapter": {
+     "number": "11",
+     "title": "MIX",
+     "subtitle": "— layer them, and every frame becomes new."
+    },
+    "fromChapter": null,
+    "background": "#0A0B0E",
+    "ink": "#F2EEE6",
+    "accent": "#E9C27A",
+    "muted": "#8A8F98",
+    "cropMarks": false,
+    "progressRule": false,
+    "startFrame": 4
+   },
+   "say": "And when you mix them, every frame becomes something new.",
+   "caption": false,
+   "lead": 10,
+   "pad": 10,
+   "transition": {
+    "type": "iris"
+   }
+  },
+  {
+   "layers": [
+    {
+     "motion": "city-skyline",
+     "props": {
+      "pullback": false
+     }
+    },
+    {
+     "motion": "rain",
+     "props": {
+      "background": "transparent",
+      "lamp": false,
+      "density": 0.8
+     }
+    },
+    {
+     "motion": "blur-in-title",
+     "from": 12,
+     "props": {
+      "title": "AFTER HOURS",
+      "subtitle": "city-skyline · rain · blur-in-title",
+      "swapTo": null,
+      "backdrop": "none",
+      "background": "transparent",
+      "layout": "upper"
+     }
+    }
+   ],
+   "min": 150,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": {
+    "name": "Mix · After Hours",
+    "family": "mix"
+   }
+  },
+  {
+   "layers": [
+    {
+     "motion": "ken-burns",
+     "props": {
+      "src": "demo/lantern.jpg",
+      "punchAt": -1,
+      "rate": 2
+     }
+    },
+    {
+     "motion": "snowfall",
+     "props": {
+      "background": "transparent",
+      "density": 0.7
+     }
+    },
+    {
+     "motion": "film-look",
+     "props": {
+      "overlay": true,
+      "flare": false,
+      "letterbox": "on"
+     }
+    },
+    {
+     "motion": "typewriter-signature",
+     "props": {
+      "text": "a long winter",
+      "background": "transparent",
+      "position": "bottom-left",
+      "startFrame": 20,
+      "decor": false
+     }
+    }
+   ],
+   "min": 150,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": {
+    "name": "Mix · Winter Light",
+    "family": "mix"
+   }
+  },
+  {
+   "layers": [
+    {
+     "motion": "sun-rise-set",
+     "props": {
+      "mode": "set"
+     }
+    },
+    {
+     "motion": "falling-petals",
+     "props": {
+      "background": "transparent",
+      "branch": false
+     }
+    },
+    {
+     "motion": "handwrite-on",
+     "from": 16,
+     "props": {
+      "lines": [
+       {
+        "text": "golden hour",
+        "color": "#FFF4E2"
+       }
+      ],
+      "background": "transparent",
+      "paper": false,
+      "size": 130
+     }
+    }
+   ],
+   "min": 150,
+   "transition": {
+    "type": "cut"
+   },
+   "tag": {
+    "name": "Mix · Golden Hour",
+    "family": "mix"
+   }
+  },
+  {
+   "layers": [
+    {
+     "motion": "aurora",
+     "props": {
+      "pixelSize": 0
+     }
+    },
+    {
+     "motion": "hud-chrome",
+     "props": {
+      "backdrop": "transparent",
+      "previewSubject": false,
+      "title": "",
+      "subtitle": "",
+      "headerRight": "LIVE",
+      "counterLabel": "SKY",
+      "counter": "01",
+      "showRuler": false
+     }
+    },
+    {
+     "motion": "embers",
+     "props": {
+      "mode": "motes",
+      "background": "transparent",
+      "count": 18
+     },
+     "blend": "screen"
+    }
+   ],
+   "min": 150,
+   "transition": {
+    "type": "whiteout"
+   },
+   "tag": {
+    "name": "Mix · Northern Signal",
+    "family": "mix"
+   }
+  },
+  {
+   "motion": "beat-montage",
+   "min": 120,
+   "props": {},
+   "transition": {
+    "type": "cut"
+   },
+   "say": "Now, everything at once.",
+   "music": {
+    "file": "music/cinematic-promo.mp3",
+    "volume": 0.3,
+    "start": 92
+   },
+   "snap": false,
+   "sfx": [
+    {
+     "file": "sfx/riserbig.mp3",
+     "at": 0,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "motion": "bouncing-ball",
+   "min": 8,
+   "props": {
+    "hud": false
+   },
+   "offset": 30,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "origami-fold",
+   "min": 8,
+   "props": {},
+   "offset": 150,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "topdown-terrain",
+   "min": 8,
+   "props": {},
+   "offset": 60,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "flock",
+   "min": 8,
+   "props": {},
+   "offset": 120,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "fireworks",
+   "min": 8,
+   "props": {},
+   "offset": 70,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "depth-descent",
+   "min": 8,
+   "props": {},
+   "offset": 220,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "giant-eye-reveal",
+   "min": 8,
+   "props": {},
+   "offset": 70,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "box-bot",
+   "min": 8,
+   "props": {},
+   "offset": 120,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "comic-burst",
+   "min": 8,
+   "props": {},
+   "offset": 24,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "walker-world-scroll",
+   "min": 8,
+   "props": {},
+   "offset": 300,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "pixel-dither",
+   "min": 8,
+   "props": {
+    "src": "demo/lantern.jpg"
+   },
+   "offset": 60,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "terrain-build-3d",
+   "min": 8,
+   "props": {
+    "showCode": false,
+    "showTitle": false,
+    "stageFrames": 26,
+    "flybyFrames": 160
+   },
+   "offset": 300,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "iso-bar-chart",
+   "min": 8,
+   "props": {},
+   "offset": 120,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "hex-comb-build",
+   "min": 8,
+   "props": {},
+   "offset": 110,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "aurora",
+   "min": 8,
+   "props": {
+    "pixelSize": 0
+   },
+   "offset": 60,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "neon-sign",
+   "min": 8,
+   "props": {
+    "lines": [
+     {
+      "text": "MOTION",
+      "color": "#f59ac4",
+      "glow": "#be5b80"
+     },
+     {
+      "text": "open late",
+      "color": "#8be9ff",
+      "glow": "#2f9fc9",
+      "font": "hand"
+     }
+    ]
+   },
+   "offset": 90,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "pair-field",
+   "min": 8,
+   "props": {},
+   "offset": 60,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "petal-bloom",
+   "min": 8,
+   "props": {},
+   "offset": 80,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "city-skyline",
+   "min": 8,
+   "props": {},
+   "offset": 150,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "glitch-image",
+   "min": 8,
+   "props": {
+    "src": "demo/desert.jpg"
+   },
+   "offset": 40,
+   "transition": {
+    "type": "cut"
+   },
+   "snap": false
+  },
+  {
+   "motion": "thumbnail-mosaic",
+   "min": 150,
+   "props": {},
+   "transition": {
+    "type": "whiteout"
+   },
+   "say": "Every motion. Every world.",
+   "tag": true
+  },
+  {
+   "motion": "glyph-orbit-logo",
+   "min": 200,
+   "props": {
+    "logo": "Opus Motion",
+    "tagline": [
+     "EVERY MOTION IS",
+     "YOURS TO USE."
+    ],
+    "pill": "VIDEO · WEB · APPS"
+   },
+   "transition": {
+    "type": "fade"
+   },
+   "say": "Opus Motion.",
+   "lead": 60
+  },
+  {
+   "motion": "end-card-credits",
+   "min": 200,
+   "props": {
+    "headline": "every frame here is a motion you can use.",
+    "lines": [
+     "108 motions · 33 transitions · landscape, square and vertical",
+     "for videos, websites and apps"
+    ],
+    "credit": "Opus Motion Library",
+    "fadeToBlack": true
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "say": "In a video, a website, or an app.",
+   "lead": 30
+  }
+ ]
+}

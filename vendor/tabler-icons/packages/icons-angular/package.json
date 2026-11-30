@@ -1,0 +1,77 @@
+{
+  "name": "@tabler/icons-angular",
+  "version": "3.54.0",
+  "license": "MIT",
+  "description": "A set of free MIT-licensed high-quality SVG icons for you to use in your Angular projects.",
+  "homepage": "https://tabler.io/icons",
+  "bugs": {
+    "url": "https://github.com/tabler/tabler-icons/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codecalm"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tabler/tabler-icons.git",
+    "directory": "packages/icons-angular"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "angular",
+    "icons",
+    "svg",
+    "tabler",
+    "ui",
+    "icon-pack"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "pnpm run clean && pnpm run copy:license && pnpm run build:icons && pnpm run typecheck && pnpm run build:ng && pnpm run build:strip-source-maps",
+    "build:icons": "node build.mjs",
+    "build:ng": "ng build --configuration=production",
+    "build:strip-source-maps": "node strip-source-maps.mjs",
+    "copy:license": "cp ../../LICENSE ./LICENSE",
+    "clean": "rm -rf dist && find src/icons -mindepth 1 ! -name '.gitkeep' -delete",
+    "typecheck": "tsc",
+    "test": "ng test --no-watch --no-progress --browsers=ChromeHeadlessTest",
+    "test:watch": "ng test"
+  },
+  "main": "./dist/fesm2022/tabler-icons-angular.mjs",
+  "module": "./dist/fesm2022/tabler-icons-angular.mjs",
+  "types": "./dist/types/tabler-icons-angular.d.ts",
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^21.2.30",
+    "@angular/animations": "^21.2.26",
+    "@angular/cli": "^21.2.29",
+    "@angular/common": "^21.2.26",
+    "@angular/compiler": "^21.2.26",
+    "@angular/compiler-cli": "^21.2.26",
+    "@angular/core": "^21.2.26",
+    "@angular/platform-browser": "^21.2.26",
+    "@angular/platform-browser-dynamic": "^21.2.26",
+    "@types/jasmine": "~5.1.15",
+    "jasmine-core": "~5.1.2",
+    "karma": "~6.4.4",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.1",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.3.0",
+    "ng-packagr": "^21.2.7",
+    "tslib": "^2.9.1",
+    "typescript": "~5.9.3",
+    "zone.js": "~0.16.3"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=21.0.0",
+    "@angular/core": ">=21.0.0",
+    "@tabler/icons": "workspace:*"
+  }
+}
