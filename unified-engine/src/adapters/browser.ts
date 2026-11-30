@@ -170,6 +170,21 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
   const fps = plan.format.fps;
   const frameCount = Math.ceil(plan.durationMs * fps / 1000);
   const durationSeconds = plan.durationMs / 1000;
+  const audioProbeText = await runCapture(process.env.FFPROBE_PATH ?? "ffprobe",[
+    "-v","error","-show_streams","-show_format","-of","json",audioPath
+  ]);
+  const audioProbe = JSON.parse(audioProbeText) as {
+    streams:Array<{codec_type:string;duration?:string}>;
+    format:{duration?:string};
+  };
+  const inputAudio = audioProbe.streams.find(stream => stream.codec_type === "audio");
+  if (!inputAudio) throw new Error("Narration file contains no audio stream");
+  const narrationDuration = Number(audioProbe.format.duration ?? inputAudio.duration ?? 0);
+  if (!Number.isFinite(narrationDuration) || narrationDuration <= 0 ||
+      Math.abs(narrationDuration-durationSeconds) > 1) {
+    throw new Error("Narration duration (" + narrationDuration.toFixed(2) +
+      "s) must match project duration (" + durationSeconds.toFixed(2) + "s) within one second");
+  }
   const args = [
     "-y","-hide_banner","-loglevel","error",
     "-f","image2pipe","-vcodec","mjpeg","-framerate",String(fps),"-i","pipe:0",
@@ -238,7 +253,7 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
     projectId:plan.projectId,output:outputPath,subtitles:subtitlePath,
     width,height,fps:fpsValue,durationSeconds:duration,
     videoCodec:video.codec_name,audioCodec:audio.codec_name,sizeBytes:outputStats.size,
-    frameCount,subtitlesBurnedIn:true,validated:true
+    narrationDurationSeconds:narrationDuration,frameCount,subtitlesBurnedIn:true,validated:true
   };
   await writeFile(reportPath,JSON.stringify(report,null,2)+"\n","utf8");
   return report;
