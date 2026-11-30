@@ -2,7 +2,7 @@ import type {Project, PlannedScene, RendererId} from "./types.js";
 import {normalizeArabic} from "./arabic.js";
 
 const RENDERERS = new Set<RendererId>([
-  "motion-canvas", "remotion", "hyperframes", "manim", "givemotion", "motionforge"
+  "motion-canvas", "remotion", "hyperframes", "manim", "givemotion", "motionforge", "browser"
 ]);
 
 function assert(condition: unknown, message: string): asserts condition {
