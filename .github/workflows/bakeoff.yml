@@ -1,0 +1,52 @@
+name: Renderer Bake-off
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "bakeoff/**"
+      - "tools/bakeoff_verify.py"
+      - ".github/workflows/bakeoff.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bakeoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng jq time
+      - name: Install exact renderer versions
+        working-directory: bakeoff
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npx givemotion@0.1.7 install
+      - name: Generate local Arabic test audio
+        working-directory: bakeoff
+        run: |
+          mkdir -p results
+          espeak-ng -v ar -s 145 -w results/test-voice.wav "هذا اختبار عربي مشكل مع English و123 ثم تبدأ الشبكة بالحركة"
+          ffmpeg -y -i results/test-voice.wav -ar 48000 -ac 2 results/test-voice.m4a
+      - name: Render givemotion
+        working-directory: bakeoff
+        run: |
+          /usr/bin/time -v npx givemotion@0.1.7 render fixture.html -o results/givemotion.mp4 --fps 30 --width 1080 --height 1920 --seed 123 --workers 1 --no-cache 2>results/givemotion.time.txt
+      - name: Install HyperFrames browser
+        working-directory: bakeoff
+        run: npx hyperframes@0.10.2 browser ensure
+      - name: Render HyperFrames
+        working-directory: bakeoff
+        run: |
+          /usr/bin/time -v npx hyperframes@0.10.2 render -c ./fixture.html -o results/hyperframes.mp4 --fps 30 --quality standard 2>results/hyperframes.time.txt
+      - name: Verify outputs
+        run: python3 tools/bakeoff_verify.py
+      - name: Upload bake-off artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderer-bakeoff
+          path: bakeoff/results/
