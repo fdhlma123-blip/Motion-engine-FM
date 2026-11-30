@@ -126,7 +126,7 @@ jobs:
           mkdir -p generated/browser-smoke/assets
           cp unified-engine/examples/browser-short.json generated/browser-smoke/project.json
           ffmpeg -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -t 12 -c:a pcm_s16le generated/browser-smoke/assets/voice.wav
-      - name: Render MP4, burn Arabic subtitles and validate with ffprobe
+      - name: Render MP4 with Chromium captions and validate with ffprobe
         working-directory: unified-engine
         run: npm run render -- ../generated/browser-smoke/project.json
       - uses: actions/upload-artifact@v4
