@@ -2,20 +2,21 @@
 
 ## Implemented in this branch
 - Versioned JSON project contract and validated narration/scene planner.
-- Arabic Unicode NFC normalization that preserves diacritics, ZWJ and ZWNJ.
+- Arabic Unicode NFC normalization that preserves diacritics, ZWJ and ZWNJ; canvas text direction is explicitly RTL for Arabic.
 - Subtitle line wrapping helper and synchronized SRT generation.
 - CLI for JSON render plans and Motion Canvas scaffold generation.
-- Motion Canvas 3.17.2 project generator with one editable scene per planned scene, blank timeline-gap scenes, narration track reference, RTL document direction and Arabic text layout.
-- Unit tests for planning, Arabic helpers and Motion Canvas scaffold output.
-- GitHub Actions workflow for type checking, tests and sample-plan validation.
+- Motion Canvas 3.17.2 project generator with editable scenes, blank timeline-gap scenes, narration track reference and SRT output.
+- Explicit opt-in integration for the official Motion Canvas FFmpeg exporter (GPLv3), enabling manual MP4 export through the Motion Canvas editor.
+- Unit tests for planning, overlap validation, Arabic helpers, generated scenes, subtitle timing and optional exporter configuration.
+- GitHub Actions workflow for type checking, tests and a generated Motion Canvas project build smoke test.
 - Third-party license matrix and adapter integration documentation.
 
-## Not implemented yet
-- Actual frame rendering and MP4 export from the generated Motion Canvas project.
+## Still outstanding
+- Automated headless MP4 rendering from GitHub Actions and an end-to-end ffprobe validation of the output.
+- Automated burning/muxing of the generated SRT after video export.
+- Word-level subtitle animation and timing alignment beyond the provided cue-level timestamps.
 - Remotion, HyperFrames and Manim renderer adapters.
-- Automated audio probing, word-level subtitle alignment and final FFmpeg mux/burn-in.
-- End-to-end cloud render smoke test with a real narration audio file.
 
-The Motion Canvas scaffold is an authoring-project generator, not yet a video renderer. The official Motion Canvas FFmpeg exporter is GPLv3 and is intentionally not bundled; see [docs/MOTION-CANVAS-ADAPTER.md](docs/MOTION-CANVAS-ADAPTER.md). A renderer will not be marked operational until a cloud smoke test exports and probes a real MP4.
+The Motion Canvas scaffold can be opened in its editor and exported manually when generated with `--with-ffmpeg-exporter`. The exporter is GPLv3 and is intentionally opt-in. The scaffold build CI job validates the generated project source, but it is not a video render test. Do not mark the cloud renderer production-ready until a real MP4 is generated and probed.
 
-The CI workflow is configured for pushes to this branch. Its completed result still needs verification in GitHub Actions.
+The work is kept on `integration/unified-motion-engine` in draft PR #1; nothing has been merged into `main`.
