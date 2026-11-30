@@ -1,6 +1,6 @@
 export type RendererId =
   | "motion-canvas" | "remotion" | "hyperframes"
-  | "manim" | "givemotion" | "motionforge";
+  | "manim" | "givemotion" | "motionforge" | "browser";
 
 export interface Cue {
   id: string;
