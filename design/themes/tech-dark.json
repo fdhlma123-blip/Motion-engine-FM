@@ -1,0 +1,1 @@
+{"$schema":"../theme.schema.json","name":"tech-dark","colors":{"background":"#0B1020","surface":"#151B33","primary":"#4F8CFF","secondary":"#8B5CF6","accent":"#22D3EE","text":"#F5F7FF","warning":"#FF5C5C","success":"#34D399"},"gradientAngleDeg":135,"glowOpacity":0.3}
