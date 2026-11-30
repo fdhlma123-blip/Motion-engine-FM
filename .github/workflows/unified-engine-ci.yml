@@ -81,3 +81,40 @@ jobs:
           name: motion-canvas-project-with-ffmpeg-exporter
           path: generated/ci-ffmpeg
           if-no-files-found: error
+
+  browser-mp4-render-smoke:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          fc-cache -f
+          ffmpeg -filters | grep subtitles
+      - name: Install unified engine dependencies
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Install headless Chromium
+        working-directory: unified-engine
+        run: npx playwright install --with-deps chromium
+      - name: Prepare isolated render fixture
+        run: |
+          mkdir -p generated/browser-smoke/assets
+          cp unified-engine/examples/browser-short.json generated/browser-smoke/project.json
+          ffmpeg -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -t 12 -c:a pcm_s16le generated/browser-smoke/assets/voice.wav
+      - name: Render MP4, burn Arabic subtitles and validate with ffprobe
+        working-directory: unified-engine
+        run: npm run render -- ../generated/browser-smoke/project.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-rendered-arabic-mp4-smoke
+          path: |
+            generated/browser-smoke/out/browser-short-001.mp4
+            generated/browser-smoke/out/browser-short-001.srt
+            generated/browser-smoke/out/browser-short-001.report.json
+          if-no-files-found: error
