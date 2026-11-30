@@ -181,7 +181,7 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
 
   try {
     await page.setContent(html,{waitUntil:"load"});
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => { await document.fonts.ready; return true; });
     for (let frame = 0; frame < frameCount; frame++) {
       const timeMs = frame * 1000 / fps;
       await page.evaluate((time:number) => (window as any).__renderAt(time),timeMs);
@@ -201,12 +201,13 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
     "-v","error","-show_streams","-show_format","-of","json",outputPath
   ]);
   const probe = JSON.parse(probeText) as {
-    streams: Array<{codec_type:string;width?:number;height?:number;avg_frame_rate?:string;duration?:string}>;
+    streams: Array<{codec_type:string;codec_name?:string;width?:number;height?:number;avg_frame_rate?:string;duration?:string}>;
     format: {duration?:string;size?:string};
   };
   const video = probe.streams.find(stream => stream.codec_type === "video");
   const audio = probe.streams.find(stream => stream.codec_type === "audio");
   if (!video || !audio) throw new Error("Rendered MP4 must contain both video and audio streams");
+  if (video.codec_name !== "h264") throw new Error("Unexpected video codec: " + video.codec_name);
   if (video.width !== width || video.height !== height) throw new Error("Unexpected output dimensions");
   const actualFps = video.avg_frame_rate?.split("/").map(Number);
   const fpsValue = actualFps && actualFps[1] ? actualFps[0]! / actualFps[1]! : 0;
@@ -218,7 +219,7 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
   const report = {
     projectId:plan.projectId,output:outputPath,subtitles:subtitlePath,
     width,height,fps:fpsValue,durationSeconds:duration,
-    videoCodec:"h264",audioCodec:audio.codec_type,
+    videoCodec:video.codec_name,audioCodec:audio.codec_name,
     frameCount,validated:true
   };
   await writeFile(reportPath,JSON.stringify(report,null,2)+"\n","utf8");
