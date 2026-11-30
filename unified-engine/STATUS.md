@@ -6,12 +6,12 @@
 - Subtitle line wrapping helper and synchronized SRT generation.
 - CLI for JSON render plans, Motion Canvas scaffolding and headless browser MP4 rendering.
 - Motion Canvas 3.17.2 project generator with editable scenes, scene-type vector motifs, blank timeline-gap scenes, narration track reference, SRT output and scene durations aligned to the narration timeline.
-- Browser motion renderer with deterministic Chromium frame capture, Arabic RTL headings, cue-timed captions burned into frames, H.264/AAC MP4 output and ffprobe validation.
+- Browser motion renderer with deterministic Chromium frame capture, animated vector motifs, Arabic RTL headings, cue-timed captions burned into frames, H.264/AAC MP4 output, narration-duration preflight and ffprobe validation.
 - Explicit opt-in integration for the official Motion Canvas FFmpeg exporter (GPLv3), enabling manual MP4 export through the Motion Canvas editor.
 - Generated-project TypeScript configuration and `?scene` module declarations, based on the upstream template.
 - Unit tests for planning, overlap validation, Arabic helpers, generated scenes, subtitle timing and optional exporter configuration.
 - GitHub Actions workflow for type checking, unit tests, both Motion Canvas scaffold builds, and a full browser-to-MP4 smoke render with synthetic narration; all outputs are uploaded as workflow artifacts.
-- Production workflow with manual dispatch by project JSON path and automatic rendering when project folders are pushed to the development or main branch.
+- Production-render job integrated into the active CI workflow; it detects project folders after checkout and automatically renders projects pushed to the development or main branch. Manual workflow dispatch re-renders all existing projects.
 - Third-party license matrix and adapter integration documentation.
 
 ## Still outstanding
