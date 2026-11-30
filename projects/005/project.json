@@ -1,0 +1,8 @@
+{
+  "id": "005",
+  "title": "كيف يبني الذكاء الاصطناعي تطبيق أندرويد؟",
+  "voice": "ar-SA-HamedNeural",
+  "format": "1080x1920",
+  "fps": 30,
+  "renderer": "motion_engine/render.py"
+}
