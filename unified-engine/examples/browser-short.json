@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "browser-short-001",
+  "title": "كيف يعمل الذكاء الاصطناعي",
+  "language": "ar",
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "narration": {"audioFile": "assets/voice.wav", "durationMs": 12000},
+  "cues": [
+    {"id":"a","startMs":0,"endMs":3000,"text":"كيف يستطيع الذكاء الاصطناعي فهم البيانات"},
+    {"id":"b","startMs":3000,"endMs":7000,"text":"يتعلم الأنماط من ملايين الأمثلة"},
+    {"id":"c","startMs":7000,"endMs":12000,"text":"ثم يستخدم ما تعلمه لصناعة النتائج"}
+  ],
+  "scenes": [
+    {"id":"intro","title":"السؤال","cueIds":["a"],"visual":"title","renderer":"browser"},
+    {"id":"learning","title":"التعلم","cueIds":["b"],"visual":"diagram","renderer":"browser"},
+    {"id":"result","title":"النتيجة","cueIds":["c"],"visual":"outro","renderer":"browser"}
+  ],
+  "output": {"file":"out/browser-short-001.mp4"}
+}
