@@ -4,6 +4,7 @@ import {spawn} from "node:child_process";
 import {dirname, isAbsolute, relative, resolve} from "node:path";
 import {once} from "node:events";
 import {chromium} from "playwright";
+import {subtitleLines} from "../arabic.js";
 import type {Project, PlannedScene} from "../types.js";
 
 export interface BrowserRenderPlan {
@@ -72,7 +73,7 @@ body{font-family:"Noto Sans Arabic","Noto Naskh Arabic",sans-serif;color:#f8fafc
 #motif{position:absolute;left:90px;right:90px;top:650px;height:430px;display:flex;align-items:center;justify-content:center}
 #motif svg{width:100%;height:100%;overflow:visible}
 #bottom-line{position:absolute;left:210px;right:210px;bottom:120px;height:8px;border-radius:8px;background:linear-gradient(90deg,#38bdf8,#34d399,#a78bfa);opacity:.8}
-#footer{position:absolute;bottom:88px;left:0;right:0;text-align:center;color:#64748b;font-size:20px}
+#subtitle{position:absolute;left:90px;right:90px;bottom:120px;min-height:92px;padding:20px 30px;border:1px solid rgba(148,163,184,.28);border-radius:26px;background:rgba(3,8,18,.88);color:#fff;text-align:center;font-size:38px;line-height:1.55;font-weight:700;text-shadow:0 3px 12px rgba(0,0,0,.8);opacity:0;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -80,7 +81,7 @@ body{font-family:"Noto Sans Arabic","Noto Naskh Arabic",sans-serif;color:#f8fafc
 <section id="frame" dir="${direction}">
 <div id="scene-label">شرح مبسّط</div><h1 id="heading"></h1><div id="motif"></div><div id="bottom-line"></div>
 </section>
-<div id="footer">${plan.title.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</div>
+<div id="subtitle" dir="${direction}"></div>
 <script>
 const DATA = ${payload};
 const MOTIFS = ${JSON.stringify(MOTIFS)};
@@ -88,7 +89,11 @@ const frame = document.getElementById("frame");
 const heading = document.getElementById("heading");
 const motif = document.getElementById("motif");
 const label = document.getElementById("scene-label");
+const subtitle = document.getElementById("subtitle");
 window.__renderAt = (timeMs) => {
+  const cue = DATA.cues.find(item => timeMs >= item.startMs && timeMs < item.endMs);
+  subtitle.textContent = cue ? cue.text : "";
+  subtitle.style.opacity = cue ? "1" : "0";
   const scene = DATA.scenes.find(item => timeMs >= item.startMs && timeMs < item.endMs);
   if (!scene) { frame.style.opacity = "0"; return; }
   const progress = Math.max(0,Math.min(1,(timeMs-scene.startMs)/(scene.endMs-scene.startMs)));
@@ -159,7 +164,7 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
     "-f","image2pipe","-vcodec","mjpeg","-framerate",String(fps),"-i","pipe:0",
     "-i",audioPath,
     "-map","0:v:0","-map","1:a:0",
-    "-vf",subtitleFilter,"-af","apad",
+    "-af","apad",
     "-frames:v",String(frameCount),"-t",String(durationSeconds),
     "-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",
     "-r",String(fps),"-c:a","aac","-b:a","192k","-ar","48000",
@@ -216,6 +221,8 @@ export async function renderBrowserVideo(project: Project, plan: BrowserRenderPl
   if (!Number.isFinite(duration) || Math.abs(duration - durationSeconds) > Math.max(0.15,1/fps)) {
     throw new Error("Unexpected output duration: " + duration + " seconds");
   }
+  if (audio.codec_name !== "aac") throw new Error("Unexpected audio codec: " + audio.codec_name);
+  const outputStats = await stat(outputPath);
   const report = {
     projectId:plan.projectId,output:outputPath,subtitles:subtitlePath,
     width,height,fps:fpsValue,durationSeconds:duration,
