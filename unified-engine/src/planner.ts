@@ -43,6 +43,7 @@ export function createPlan(project: Project) {
       "Scene ids must be non-empty and unique: " + scene.id);
     sceneIds.add(scene.id);
     assert(typeof scene.title === "string" && scene.title.trim(), "Scene title is empty: " + scene.id);
+    assert(["title", "diagram", "stat", "timeline", "comparison", "outro"].includes(scene.visual), "Unsupported scene visual: " + scene.id);
     assert(Array.isArray(scene.cueIds) && scene.cueIds.length > 0, "Scene has no cues: " + scene.id);
     const linked = scene.cueIds.map(id => {
       const cue = cues.get(id);
@@ -62,8 +63,8 @@ export function createPlan(project: Project) {
   });
 
   for (let i = 1; i < scenes.length; i++) {
-    assert(scenes[i]!.startMs >= scenes[i - 1]!.startMs,
-      "Scenes are not ordered by narration time: " + scenes[i]!.id);
+    assert(scenes[i]!.startMs >= scenes[i - 1]!.endMs,
+      "Scenes overlap or are not ordered by narration time: " + scenes[i]!.id);
   }
 
   return {
