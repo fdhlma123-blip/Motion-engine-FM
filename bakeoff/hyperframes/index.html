@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080,height=1920">
+<script src="file:///__hyperframes_gsap__/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Noto Naskh Arabic";src:url("../fonts/NotoNaskhArabic[wght].ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Cairo";src:url("../fonts/Cairo[wght].ttf") format("truetype");font-weight:200 1000;font-style:normal;font-display:block}
+@font-face{font-family:"Inter";src:url("../fonts/Inter[opsz,wght].ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:block}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1020;color:#F5F7FF;font-family:"Noto Naskh Arabic","Cairo",sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#151B33,#0B1020 65%)}
+.clip{position:absolute;box-sizing:border-box}
+#camera{position:absolute;inset:0;transform-origin:540px 960px}
+#title{top:300px;right:90px;left:90px;text-align:center;font-size:76px;font-weight:700}
+#latin{font-family:"Inter",sans-serif;font-size:46px}
+#card{top:690px;right:110px;width:860px;height:390px;border:2px solid #4F8CFF;border-radius:36px;background:#151B33;box-shadow:0 0 70px rgba(34,211,238,.25)}
+#icon{top:770px;right:180px;width:150px;height:150px}
+#icon circle{fill:none;stroke:#22D3EE;stroke-width:10}
+#icon path{fill:none;stroke:#8B5CF6;stroke-width:10;stroke-linecap:round}
+#counter{top:800px;right:410px;font:700 96px "Inter",sans-serif;color:#F5F7FF}
+#line{top:1200px;right:140px;width:800px;height:8px;background:#22D3EE;transform-origin:right center}
+#network{top:1260px;right:120px;width:840px;height:420px}
+.node{fill:#4F8CFF}.edge{stroke:#8B5CF6;stroke-width:5;stroke-dasharray:14 14}
+#subtitle{left:60px;right:60px;bottom:250px;min-height:120px;text-align:center;font-size:48px;font-weight:700;line-height:1.35;text-shadow:0 4px 20px #000}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="camera" class="clip" data-start="0" data-duration="10" data-track-index="0">
+    <div id="title" class="clip" data-start="0" data-duration="10">تَخَيَّلْ نِظَامًا ذَكِيًّا يَفْهَمُ العربيةَ و<span id="latin">English 123</span>!</div>
+    <div id="card" class="clip" data-start="0" data-duration="10"></div>
+    <svg id="icon" class="clip" data-start="0" data-duration="10" viewBox="0 0 150 150"><circle cx="75" cy="75" r="55"/><path d="M45 78 L65 98 L108 48"/></svg>
+    <div id="counter" class="clip" data-start="0" data-duration="10">0</div>
+    <div id="line" class="clip" data-start="0" data-duration="10"></div>
+    <svg id="network" class="clip" data-start="0" data-duration="10" viewBox="0 0 840 420">
+      <path class="edge" d="M120 210 L300 90 L520 210 L720 80 M300 90 L520 330 L720 80 M120 210 L520 330"/>
+      <circle class="node" cx="120" cy="210" r="20"/><circle class="node" cx="300" cy="90" r="20"/><circle class="node" cx="520" cy="210" r="20"/><circle class="node" cx="720" cy="80" r="20"/><circle class="node" cx="520" cy="330" r="20"/>
+    </svg>
+    <div id="subtitle" class="clip" data-start="0" data-duration="10">هذا اختبار عربي مُشَكَّل مع English و123، مع مزامنة حركة.</div>
+  </div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#title",{y:80,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out"},0);
+tl.fromTo("#card",{y:100,scale:.9,opacity:0},{y:0,scale:1,opacity:1,duration:1,ease:"power3.out"},0);
+tl.fromTo("#icon",{scale:.6,rotation:0},{scale:1,rotation:72,duration:4.6,ease:"none"},0);
+tl.fromTo("#line",{scaleX:0},{scaleX:1,duration:4.6,ease:"power2.out"},0);
+tl.fromTo("#counter",{textContent:0},{textContent:100,duration:4.6,ease:"none",snap:{textContent:1}},0);
+tl.fromTo("#network",{x:180,scale:.85,opacity:0},{x:0,scale:1,opacity:1,duration:.5,ease:"power2.out"},4.6);
+tl.to("#camera",{scale:1.105,duration:7,ease:"none"},3);
+tl.to("#subtitle",{opacity:.45,duration:.1},4.8);
+tl.to("#subtitle",{opacity:1,duration:.1},5.0);
+window.__timelines["main"]=tl;
+</script>
+</body></html>
