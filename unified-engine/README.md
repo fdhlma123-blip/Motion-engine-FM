@@ -1,22 +1,33 @@
 # Unified Motion Engine
+
 Arabic-first modular motion graphics production engine.
 
 ## Architecture
-- Motion Canvas: primary vector/explainer scene renderer.
-- Remotion: optional composition and rendering adapter.
-- HyperFrames: optional HTML/CSS/JS video renderer.
-- Opus Motion Library: reusable motion catalogue.
-- GSAP: optional animation utility.
-- Manim: scientific and mathematical scenes.
-- givemotion: optional agent-assisted authoring.
-- Tabler, Lucide, Simple Icons: visual assets.
-- MotionForge: quarantined until its audit and license review are complete.
+- **Motion Canvas** is the planned primary vector/explainer renderer.
+- **Remotion** and **HyperFrames** are optional renderer adapters.
+- **Opus Motion Library** supplies reusable motion compositions and recipes.
+- **GSAP** supplies timeline/easing utilities where appropriate.
+- **Manim** handles specialist scientific and mathematical scenes.
+- **givemotion** is an optional authoring assistant, not the render core.
+- **Tabler, Lucide, Simple Icons** provide icon assets subject to their notices and trademark rules.
+- **MotionForge** remains quarantined pending independent source, dependency and license review.
 
-The upstream repositories remain isolated in vendor/. This project integrates them through adapters instead of merging incompatible source trees.
+Upstream repositories remain isolated in `vendor/`. The unified engine uses stable project contracts and adapters rather than merging incompatible source trees.
 
 ## Pipeline
-Project JSON -> narration timeline -> scene planner -> renderer adapters -> FFmpeg assembly -> MP4.
+Project JSON -> narration cues -> scene planner -> renderer adapter -> FFmpeg mux -> MP4.
 
-Default output: 1080x1920, 30fps, H.264/AAC.
-Arabic text is preserved in Unicode. Subtitle timing comes from narration cues.
-This is the integration foundation; renderer adapters are added and tested independently.
+Default target: 1080x1920, 30fps, H.264/AAC. Arabic text is preserved in Unicode; renderer adapters must provide proper RTL shaping and bidi layout. Subtitle cues are derived from the narration timeline.
+
+## Current status
+The project schema, planner, Arabic text helpers, CLI and initial automated tests are implemented. The Motion Canvas adapter and end-to-end video export are not yet implemented; see [STATUS.md](STATUS.md).
+
+## Development
+Requires Node.js 22.19 or newer.
+
+```bash
+npm install
+npm run check
+```
+
+See [docs/INTEGRATION.md](docs/INTEGRATION.md) for adapter boundaries and licensing notes.
