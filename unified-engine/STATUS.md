@@ -11,6 +11,7 @@
 - Generated-project TypeScript configuration and `?scene` module declarations, based on the upstream template.
 - Unit tests for planning, overlap validation, Arabic helpers, generated scenes, subtitle timing and optional exporter configuration.
 - GitHub Actions workflow for type checking, unit tests, both Motion Canvas scaffold builds, and a full browser-to-MP4 smoke render with synthetic narration; all outputs are uploaded as workflow artifacts.
+- Production workflow with manual dispatch by project JSON path and automatic rendering when project folders are pushed to the development or main branch.
 - Third-party license matrix and adapter integration documentation.
 
 ## Still outstanding
