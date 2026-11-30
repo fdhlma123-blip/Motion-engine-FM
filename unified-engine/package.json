@@ -6,6 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "plan": "tsx src/cli.ts",
+    "scaffold": "tsx src/scaffold.ts",
     "test": "tsx --test test/*.test.ts",
     "check": "npm run typecheck && npm test && npm run plan -- examples/arabic-short.json"
   },
