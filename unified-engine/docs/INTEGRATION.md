@@ -4,9 +4,9 @@ The engine owns the shared project schema, narration timeline, scene planning an
 
 | Project | Integration role |
 |---|---|
-| Motion Canvas | Primary explanatory vector renderer |
-| Remotion | Composition and rendering adapter |
-| HyperFrames | HTML/CSS/JS video adapter |
+| Motion Canvas | First authoring-project scaffold adapter; intended primary explanatory vector renderer |
+| Remotion | Optional future composition and rendering adapter |
+| HyperFrames | Optional HTML/CSS/JS video adapter |
 | Opus Motion Library | Reusable motion catalogue |
 | GSAP | Web animation utility |
 | Manim | Scientific/math scenes |
@@ -16,6 +16,23 @@ The engine owns the shared project schema, narration timeline, scene planning an
 
 Do not install every upstream repository as one dependency. Install only the selected adapter in the cloud render environment.
 
-Arabic text must retain tashkeel and Unicode characters. Subtitle timing is derived from narration timestamps. FFmpeg performs final audio/video assembly.
+## Current Motion Canvas path
+
+The unified planner can generate a standalone Motion Canvas 3.17.2 project from the JSON contract:
+
+```bash
+cd unified-engine
+npm install
+npm run scaffold -- examples/arabic-short.json ../generated/my-video
+cd ../generated/my-video
+npm install
+npm run dev
+```
+
+The generated project includes separate editable scenes, blank timeline-gap scenes, the narration reference and an SRT subtitle file based on the cue timestamps. Set resolution and FPS in Motion Canvas project settings to match the source JSON.
+
+This is currently a project-scaffold adapter, not an automated MP4 renderer. The official Motion Canvas FFmpeg exporter is GPLv3 and is intentionally not bundled with the MIT-licensed core/2D packages. A cloud export and FFmpeg mux stage remains future work; do not label the renderer operational until an actual MP4 is generated and probed.
+
+Arabic text must retain tashkeel and Unicode characters. The generated project uses an Arabic font-family preference and RTL document direction, but the rendering host must have a suitable Arabic font installed. Subtitle timing is derived from narration timestamps.
 
 Preserve every upstream LICENSE, NOTICE and copyright header. Remotion and all other upstream terms must be checked before commercial deployment.
