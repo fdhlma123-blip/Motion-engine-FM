@@ -12,5 +12,6 @@ if (!input) {
 }
 const project = JSON.parse(await readFile(resolve(input), "utf8")) as Project;
 const plan = createPlan(project);
-const files = await writeMotionCanvasProject(project, plan, resolve(output));
-console.log(JSON.stringify({output: resolve(output), files}, null, 2));
+const includeGplFfmpegExporter = process.argv.includes("--with-ffmpeg-exporter");
+const files = await writeMotionCanvasProject(project, plan, resolve(output), {includeGplFfmpegExporter});
+console.log(JSON.stringify({output: resolve(output), files, ffmpegExporter: includeGplFfmpegExporter ? "enabled (GPLv3)" : "not installed"}, null, 2));
