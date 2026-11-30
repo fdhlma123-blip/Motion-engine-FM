@@ -15,7 +15,7 @@ Arabic-first modular motion graphics production engine.
 Upstream repositories remain isolated in `vendor/`. The unified engine uses stable project contracts and adapters rather than merging incompatible source trees.
 
 ## Pipeline
-Project JSON -> narration cues -> scene planner -> browser motion renderer -> FFmpeg subtitle burn-in/audio mux -> ffprobe validation -> MP4.
+Project JSON -> narration cues -> scene planner -> browser motion renderer with synchronized caption burn-in -> FFmpeg audio mux -> ffprobe validation -> MP4.
 
 Default target: 1080x1920, 30fps, H.264/AAC. Arabic text is preserved in Unicode; generated Motion Canvas projects use RTL document direction and an Arabic-capable font family. Subtitle SRT timings are derived from narration cues.
 
