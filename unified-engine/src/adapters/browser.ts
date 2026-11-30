@@ -1,5 +1,4 @@
 import {mkdir, stat, writeFile} from "node:fs/promises";
-import {existsSync} from "node:fs";
 import {spawn} from "node:child_process";
 import {dirname, isAbsolute, relative, resolve} from "node:path";
 import {once} from "node:events";
