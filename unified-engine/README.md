@@ -20,7 +20,7 @@ Project JSON -> narration cues -> scene planner -> renderer adapter -> FFmpeg mu
 Default target: 1080x1920, 30fps, H.264/AAC. Arabic text is preserved in Unicode; generated Motion Canvas projects use RTL document direction and an Arabic-capable font family. Subtitle SRT timings are derived from narration cues.
 
 ## Current status
-The project schema, planner, Arabic text helpers, CLI, tests and Motion Canvas project scaffold generator are implemented. The scaffold produces editable Motion Canvas scenes and synchronized SRT, but does not yet export MP4. See [STATUS.md](STATUS.md) and [docs/MOTION-CANVAS-ADAPTER.md](docs/MOTION-CANVAS-ADAPTER.md).
+The project schema, planner, Arabic text helpers, CLI, tests and Motion Canvas scaffold generator are implemented. The scaffold produces editable scenes, visual motifs and synchronized SRT; adding `--with-ffmpeg-exporter` enables manual MP4 export through the editor (GPLv3). Automated headless cloud rendering and MP4 validation remain outstanding. See [STATUS.md](STATUS.md) and [docs/MOTION-CANVAS-ADAPTER.md](docs/MOTION-CANVAS-ADAPTER.md).
 
 ## Development
 Requires Node.js 22.19 or newer.
