@@ -20,7 +20,10 @@ test("generates a Motion Canvas scene per planned scene and synchronized SRT", a
 
 test("preserves narration duration gaps with blank timeline scenes", async () => {
   const project = JSON.parse(await readFile(new URL("../examples/arabic-short.json", import.meta.url), "utf8")) as Project;
-  project.scenes[1]!.cueIds = ["c"];
-  project.scenes[2]!.cueIds = ["b"];
-  assert.throws(() => createPlan(project), /Scenes are not ordered/);
+  project.cues[1]!.startMs = 3500;
+  project.scenes[1]!.cueIds = ["b"];
+  const plan = createPlan(project);
+  const files = generateMotionCanvasProject(project, plan);
+  assert.ok(files["src/scenes/02-gap.tsx"]);
+  assert.match(files["src/scenes/02-gap.tsx"]!, /waitFor\(0\.500\)/);
 });
