@@ -31,7 +31,7 @@ npm run dev
 
 The generated project includes separate editable scenes, blank timeline-gap scenes, the narration reference and an SRT subtitle file based on the cue timestamps. Set resolution and FPS in Motion Canvas project settings to match the source JSON.
 
-This is currently a project-scaffold adapter, not an automated MP4 renderer. The official Motion Canvas FFmpeg exporter is GPLv3 and is intentionally not bundled with the MIT-licensed core/2D packages. A cloud export and FFmpeg mux stage remains future work; do not label the renderer operational until an actual MP4 is generated and probed.
+This is currently a project-scaffold adapter, not an automated headless MP4 renderer. The official Motion Canvas FFmpeg exporter is GPLv3 and can be enabled explicitly with `--with-ffmpeg-exporter`; it is not included by default. That opt-in provides manual MP4 export from the Motion Canvas editor. Automated cloud export, subtitle burn-in/mux and ffprobe validation remain future work; do not label the cloud renderer operational until an actual MP4 is generated and probed.
 
 Arabic text must retain tashkeel and Unicode characters. The generated project uses an Arabic font-family preference and RTL document direction, but the rendering host must have a suitable Arabic font installed. Subtitle timing is derived from narration timestamps.
 
