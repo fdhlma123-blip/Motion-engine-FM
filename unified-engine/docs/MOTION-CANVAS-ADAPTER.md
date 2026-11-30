@@ -32,6 +32,17 @@ Open the Motion Canvas editor's Export panel and choose the FFmpeg video exporte
 
 Set the generated Motion Canvas project's resolution and frame rate in project settings to match the input JSON (for example, 1080x1920 at 30 fps). Install or bundle a licensed Arabic font such as Noto Sans Arabic on the rendering host.
 
+
+## Burn in the synchronized subtitles
+
+The generated SRT is cue-synchronized but is not burned into the Motion Canvas export automatically. If your FFmpeg build includes the `subtitles` filter (libass), install a font with Arabic glyphs such as Noto Sans Arabic and run this from the generated project directory:
+
+```bash
+ffmpeg -i out/arabic-short-001.mp4 -vf "subtitles=subtitles.srt" -c:v libx264 -crf 20 -preset veryfast -c:a copy out/arabic-short-001-subtitled.mp4
+```
+
+Change the input/output paths to match `output.file` in your JSON. This is a separate post-processing step; the CI build does not yet execute it.
+
 ## Export boundary and known limits
 
 The adapter generates a Motion Canvas project and can optionally enable its official interactive FFmpeg exporter. It does not yet provide a fully automated headless GitHub Actions render or an end-to-end MP4 smoke test.
