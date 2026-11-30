@@ -1,18 +1,11 @@
-# GSAP — preliminary audit
+# GSAP — corrected audit
 
-- Repository: https://github.com/greensock/GSAP
-- Sources read: README.md and current official Webflow/GSAP licensing references.
-- Confidence: medium; exact legal terms and distribution rights require a dedicated license review.
+Source inspected: current README.md and the official Standard No Charge License linked by the README.
 
-## Findings
-- Framework-agnostic JavaScript animation/tween and timeline engine; strong sequencing, easing, SVG/CSS/object animation and precise control. Suitable for browser-driven, deterministic frame seeking if every animation is seekable and avoids wall-clock timers.
-- README now states the complete toolset is free, including formerly bonus plugins, following Webflow's acquisition. README links the standard license, not a conventional repository LICENSE file.
-- GSAP can run in Node/browser environments and does not inherently require GPU. WebGL plugins/effects may use GPU, but core animation can be CPU-rendered by Chromium.
+GSAP is **not suspended from consideration**. Its current Standard No Charge license permits commercial use while restricting certain no-code visual animation-building tools that compete with Webflow.
 
-## Decision
-**Keep as a candidate animation timeline dependency, not vendored yet.** Use core GSAP only in the first prototype. Do not enable plugins until their current individual licensing and npm distribution terms are recorded in LICENSE_POLICY.md.
+Our intended product is a JSON-to-video production engine, not a general drag-and-drop visual animation editor. Therefore GSAP is an acceptable candidate for the animation layer. If the product later becomes a general visual no-code editor, stop and re-review the license boundary.
 
-## Risks / open checks
-- Capture and archive the exact current standard license text and plugin terms at implementation time.
-- Confirm whether redistribution/bundling inside our open-source engine is permitted under current terms.
-- Benchmark deterministic seeks at exact frame times; no reliance on requestAnimationFrame wall-clock playback.
+Important HyperFrames clarification: HyperFrames is framework-agnostic and can work with GSAP, Lottie, Three.js, CSS animations or other seekable web content. GSAP is a supported integration, not a required HyperFrames dependency.
+
+Proposed use: use GSAP if the bake-off or later motion tests show measurable benefit over native CSS/Web Animations. Pin the exact version, keep it as a dependency, and document plugin terms before enabling plugins. Do not vendor GSAP source.
