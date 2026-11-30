@@ -174,7 +174,7 @@ jobs:
               --fps 30 \
               --quality standard \
             2>&1 | tee results/hyperframes.log
-          rc=${{PIPESTATUS[0]}}
+          rc=${PIPESTATUS[0]}
           echo "hyperframes_exit_code=$rc" | tee -a results/hyperframes.log
           echo "HyperFrames render exit code: $rc"
           exit "$rc"
