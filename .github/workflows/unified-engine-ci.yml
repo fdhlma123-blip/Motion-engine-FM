@@ -177,6 +177,24 @@ jobs:
         if: steps.detect.outputs.found == 'true'
         working-directory: unified-engine
         run: npx playwright install --with-deps chromium
+      - name: Prepare Arabic neural voice generator
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          python3 -m venv unified-engine/.venv-tts
+          unified-engine/.venv-tts/bin/pip install --disable-pip-version-check edge-tts
+
+      - name: Generate cue-synchronized narration when requested
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find projects -type f -name project.json | sort)
+          for file in "${files[@]}"; do
+            if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1], encoding="utf-8"))["narration"].get("generateVoice", False) else 1)' "$file"; then
+              echo "Generating Arabic narration for $file"
+              unified-engine/.venv-tts/bin/python unified-engine/scripts/generate_voice.py "$file"
+            fi
+          done
+
       - name: Render all production projects
         if: steps.detect.outputs.found == 'true'
         working-directory: unified-engine
