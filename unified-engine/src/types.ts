@@ -23,7 +23,7 @@ export interface Project {
   title: string;
   language: "ar" | "en";
   format: { width: number; height: number; fps: number };
-  narration: { audioFile: string; durationMs: number };
+  narration: { audioFile: string; durationMs: number; generateVoice?: boolean; voice?: string; pauseBetweenCuesMs?: number };
   cues: Cue[];
   scenes: Scene[];
   output: { file: string };
