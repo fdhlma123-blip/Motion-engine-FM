@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-The generated project contains one scene per planned scene, explicit blank scenes for gaps in the narration timeline, the narration track reference, and a synchronized SRT subtitle file. Arabic cue strings are passed through unchanged after NFC normalization; both the document and Motion Canvas canvas text use RTL direction.
+The generated project contains one scene per planned scene, explicit blank scenes for gaps in the narration timeline, the narration track reference, and a synchronized SRT subtitle file. Scene visuals vary by type: diagram nodes, timeline markers, comparison panels, a stat accent, or title/outro accents. Scene animation time is deducted from the wait period so each generated scene stays aligned to its cue interval. Arabic cue strings are passed through unchanged after NFC normalization; both the document and Motion Canvas canvas text use RTL direction.
 
 ## Enable MP4 export (optional)
 
