@@ -54,6 +54,28 @@ jobs:
         run: |
           npm install --ignore-scripts --no-audit --no-fund
 
+      - name: Prepare offline browser assets
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p fonts hyperframes/vendor
+          if [ ! -s 'fonts/NotoNaskhArabic[wght].ttf' ]; then
+            curl -fL --retry 3 -o 'fonts/NotoNaskhArabic[wght].ttf' 'https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf'
+          fi
+          if [ ! -s 'fonts/Cairo[wght].ttf' ]; then
+            curl -fL --retry 3 -o 'fonts/Cairo[wght].ttf' 'https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bwght%5D.ttf'
+          fi
+          if [ ! -s 'fonts/Inter[opsz,wght].ttf' ]; then
+            curl -fL --retry 3 -o 'fonts/Inter[opsz,wght].ttf' 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf'
+          fi
+          test -s 'fonts/NotoNaskhArabic[wght].ttf'
+          test -s 'fonts/Cairo[wght].ttf'
+          test -s 'fonts/Inter[opsz,wght].ttf'
+          cp node_modules/gsap/dist/gsap.min.js hyperframes/vendor/gsap.min.js
+          test -s hyperframes/vendor/gsap.min.js
+          echo "Local font files prepared before render; no font network fetch is permitted during capture."
+
       - name: Print and enforce installed renderer versions
         working-directory: bakeoff
         shell: bash
@@ -146,6 +168,15 @@ jobs:
           espeak-ng -v ar -s 145 -w results/test-voice.wav "هذا اختبار عربي مشكل مع English و123 ثم تبدأ الشبكة بالحركة"
           ffmpeg -y -i results/test-voice.wav -ar 48000 -ac 2 results/test-voice.m4a
 
+      - name: Relax Ubuntu AppArmor userns restriction for this ephemeral trusted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Runner is ephemeral; the bake-off fixture and dependencies are repository-controlled trusted content."
+          echo "Applying only to this runner for the duration of this job."
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          echo "kernel.apparmor_restrict_unprivileged_userns=$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)"
+
       - name: Check givemotion fixture
         id: givemotion_check
         continue-on-error: true
@@ -188,6 +219,19 @@ jobs:
         working-directory: bakeoff
         run: npx --no-install hyperframes browser ensure
 
+      - name: HyperFrames lint
+        id: hyperframes_lint
+        continue-on-error: true
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+          npx --no-install hyperframes lint ./hyperframes --json 2>&1 | tee results/hyperframes.lint.log
+          rc=${PIPESTATUS[0]}
+          echo "hyperframes lint exit code: $rc" | tee -a results/hyperframes.lint.log
+          exit "$rc"
+
       - name: Render HyperFrames
         id: hyperframes_render
         continue-on-error: true
@@ -197,10 +241,11 @@ jobs:
           set -o pipefail
           set +e
           /usr/bin/time -v -o results/hyperframes.time.txt \
-            npx --no-install hyperframes render -c ./fixture.html \
+            npx --no-install hyperframes render ./hyperframes \
               -o results/hyperframes.mp4 \
               --fps 30 \
               --quality standard \
+              --strict \
             2>&1 | tee results/hyperframes.log
           rc=${PIPESTATUS[0]}
           echo "hyperframes_exit_code=$rc" | tee -a results/hyperframes.log
@@ -239,15 +284,18 @@ jobs:
           GIVEMOTION_OUTCOME: ${{ steps.givemotion_render.outcome }}
           HYPERFRAMES_OUTCOME: ${{ steps.hyperframes_render.outcome }}
           VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          HYPERFRAMES_LINT_OUTCOME: ${{ steps.hyperframes_lint.outcome }}
         run: |
           echo "===== FINAL BAKE-OFF SUMMARY ====="
           echo "givemotion:   $GIVEMOTION_OUTCOME"
           echo "hyperframes:  $HYPERFRAMES_OUTCOME"
           echo "verification: $VERIFY_OUTCOME"
+          echo "hyperframes lint: $HYPERFRAMES_LINT_OUTCOME"
           failed=0
           [ "$GIVEMOTION_OUTCOME" = "success" ] || failed=1
           [ "$HYPERFRAMES_OUTCOME" = "success" ] || failed=1
           [ "$VERIFY_OUTCOME" = "success" ] || failed=1
+          [ "$HYPERFRAMES_LINT_OUTCOME" = "success" ] || failed=1
           if [ "$GIVEMOTION_OUTCOME" != "success" ]; then
             echo "===== GIVEMOTION FAILURE DETAILS ====="
             if [ -f bakeoff/results/givemotion.log ]; then
