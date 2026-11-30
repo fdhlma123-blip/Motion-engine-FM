@@ -1,11 +1,10 @@
 # Headless browser renderer
 
-The browser renderer is the first automated MP4 path. It renders the validated project timeline into a fixed-size Chromium page, captures deterministic frames, streams them to FFmpeg, burns the cue-timed Arabic SRT subtitles with libass, muxes narration audio, and validates the final MP4 with ffprobe.
+The browser renderer is the first automated MP4 path. It renders the validated project timeline into a fixed-size Chromium page, captures deterministic frames with cue-timed Arabic subtitles drawn directly in Chromium, streams those frames to FFmpeg, muxes narration audio, and validates the final MP4 with ffprobe.
 
 ## Requirements
 
 - Node.js 22.19+
-- FFmpeg with the `subtitles` filter (libass)
 - Chromium installed through Playwright
 - An Arabic-capable font; CI uses Noto Sans Arabic from the Noto font packages
 
@@ -37,7 +36,7 @@ Set each scene's renderer to `browser`. The narration file and output file are r
 }
 ```
 
-The project must include a real narration audio file at the declared path. Set `durationMs` to the intended video duration and ensure the cue timings align with the narration. The renderer pads a short audio tail with silence and trims to the planned duration.
+The project must include a real narration audio file at the declared path. Set `durationMs` to the intended video duration and ensure the cue timings align with the narration. Subtitles are painted in Chromium at their cue start/end times, while the matching SRT is also saved as a sidecar. The renderer pads a short audio tail with silence and trims to the planned duration.
 
 ## Render
 
@@ -49,7 +48,7 @@ npm run render -- examples/browser-short.json
 
 For the sample above, the renderer writes:
 
-- `out/episode-001.mp4` — H.264 video with AAC narration and burned-in subtitles
+- `out/episode-001.mp4` — H.264 video with AAC narration and burned-in subtitles drawn by Chromium
 - `out/episode-001.srt` — source subtitle file, cue-synchronized to narration
 - `out/episode-001.report.json` — ffprobe metadata and validation result
 
