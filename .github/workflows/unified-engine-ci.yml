@@ -50,6 +50,11 @@ jobs:
       - name: Build generated project
         working-directory: generated/ci-smoke
         run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-canvas-project
+          path: generated/ci-smoke
+          if-no-files-found: error
 
   motion-canvas-ffmpeg-exporter:
     runs-on: ubuntu-latest
@@ -71,3 +76,8 @@ jobs:
       - name: Build generated project and exporter integration
         working-directory: generated/ci-ffmpeg
         run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-canvas-project-with-ffmpeg-exporter
+          path: generated/ci-ffmpeg
+          if-no-files-found: error
