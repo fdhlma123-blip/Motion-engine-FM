@@ -1,0 +1,10 @@
+{
+  "duration":10,"fps":30,
+  "words":[
+    {"word":"هذا","start":0.00,"end":0.35},{"word":"اختبار","start":0.35,"end":0.80},
+    {"word":"عربي","start":0.80,"end":1.20},{"word":"مشكّل","start":1.20,"end":1.70},
+    {"word":"English","start":1.70,"end":2.20},{"word":"123","start":2.20,"end":2.55},
+    {"word":"الشبكة","start":5.00,"end":5.55,"cue":"network"}
+  ],
+  "cues":[{"id":"network","at":5.00,"event":"network-pulse"}]
+}
