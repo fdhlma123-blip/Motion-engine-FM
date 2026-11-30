@@ -83,6 +83,20 @@ jobs:
         working-directory: bakeoff
         run: npx --no-install givemotion install
 
+      - name: Run givemotion doctor
+        id: givemotion_doctor
+        continue-on-error: true
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+          npx --no-install givemotion doctor 2>&1 | tee results/givemotion.doctor.txt
+          rc=${PIPESTATUS[0]}
+          echo "givemotion doctor exit code: $rc"
+          exit "$rc"
+
+
       - name: Show Chrome path and version
         id: chrome
         shell: bash
@@ -117,7 +131,7 @@ jobs:
           set -euo pipefail
           npx --no-install givemotion --help | tee results/givemotion.help.txt
           for opt in --output --fps --width --height --seed --workers --no-cache --chrome; do
-            if ! grep -Fq "$opt" results/givemotion.help.txt; then
+            if ! grep -Fq -e "$opt" results/givemotion.help.txt; then
               echo "FAIL: required render option $opt was not found in actual givemotion --help output"
               exit 1
             fi
@@ -131,6 +145,20 @@ jobs:
           mkdir -p results
           espeak-ng -v ar -s 145 -w results/test-voice.wav "هذا اختبار عربي مشكل مع English و123 ثم تبدأ الشبكة بالحركة"
           ffmpeg -y -i results/test-voice.wav -ar 48000 -ac 2 results/test-voice.m4a
+
+      - name: Check givemotion fixture
+        id: givemotion_check
+        continue-on-error: true
+        working-directory: bakeoff
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+          npx --no-install givemotion check fixture.html 2>&1 | tee results/givemotion.check.log
+          rc=${PIPESTATUS[0]}
+          echo "givemotion check exit code: $rc" | tee -a results/givemotion.check.log
+          echo "givemotion check exit code: $rc"
+          exit "$rc"
 
       - name: Render givemotion
         id: givemotion_render
@@ -189,17 +217,11 @@ jobs:
         working-directory: bakeoff
         shell: bash
         run: |
-          echo "===== results/*.txt ====="
-          for f in results/*.txt; do
-            [ -e "$f" ] || continue
+          echo "===== ALL RESULTS FILES ====="
+          find results -type f -maxdepth 3 -print | sort | while read -r f; do
             echo "===== $f ====="
-            cat "$f"
-          done
-          echo "===== results/*.log ====="
-          for f in results/*.log; do
-            [ -e "$f" ] || continue
-            echo "===== $f ====="
-            cat "$f"
+            cat "$f" || true
+            echo
           done
 
       - name: Upload bake-off results
@@ -226,6 +248,26 @@ jobs:
           [ "$GIVEMOTION_OUTCOME" = "success" ] || failed=1
           [ "$HYPERFRAMES_OUTCOME" = "success" ] || failed=1
           [ "$VERIFY_OUTCOME" = "success" ] || failed=1
+          if [ "$GIVEMOTION_OUTCOME" != "success" ]; then
+            echo "===== GIVEMOTION FAILURE DETAILS ====="
+            if [ -f bakeoff/results/givemotion.log ]; then
+              tail -n 80 bakeoff/results/givemotion.log
+            fi
+            if [ -f bakeoff/results/givemotion.time.txt ]; then
+              echo "===== givemotion.time.txt ====="
+              cat bakeoff/results/givemotion.time.txt
+            fi
+          fi
+          if [ "$HYPERFRAMES_OUTCOME" != "success" ]; then
+            echo "===== HYPERFRAMES FAILURE DETAILS ====="
+            if [ -f bakeoff/results/hyperframes.log ]; then
+              tail -n 80 bakeoff/results/hyperframes.log
+            fi
+            if [ -f bakeoff/results/hyperframes.time.txt ]; then
+              echo "===== hyperframes.time.txt ====="
+              cat bakeoff/results/hyperframes.time.txt
+            fi
+          fi
           if [ "$failed" -ne 0 ]; then
             echo "FAIL: at least one renderer or the output verification failed."
             exit 1
