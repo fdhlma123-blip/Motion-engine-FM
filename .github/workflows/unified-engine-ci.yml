@@ -50,3 +50,24 @@ jobs:
       - name: Build generated project
         working-directory: generated/ci-smoke
         run: npm run build
+
+  motion-canvas-ffmpeg-exporter:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install unified engine
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Generate project with optional GPLv3 exporter
+        working-directory: unified-engine
+        run: npm run scaffold -- examples/arabic-short.json ../generated/ci-ffmpeg --with-ffmpeg-exporter
+      - name: Install generated project and exporter
+        working-directory: generated/ci-ffmpeg
+        run: npm install --no-audit --no-fund
+      - name: Build generated project and exporter integration
+        working-directory: generated/ci-ffmpeg
+        run: npm run build
