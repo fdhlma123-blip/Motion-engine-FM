@@ -1,0 +1,1 @@
+{"$schema":"../theme.schema.json","name":"android-green","colors":{"background":"#0A1411","surface":"#12221C","primary":"#3DDC84","secondary":"#1DB954","accent":"#A7F3D0","text":"#F0FFF8","warning":"#FBBF24","success":"#3DDC84"},"gradientAngleDeg":135,"glowOpacity":0.3}
