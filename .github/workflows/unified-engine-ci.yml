@@ -1,0 +1,218 @@
+name: Unified Engine CI
+
+on:
+  push:
+    branches:
+      - main
+      - integration/unified-motion-engine
+    paths:
+      - "unified-engine/**"
+      - ".github/workflows/unified-engine-ci.yml"
+      - "projects/**"
+  pull_request:
+    paths:
+      - "unified-engine/**"
+      - ".github/workflows/unified-engine-ci.yml"
+      - "projects/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unified-engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+
+  motion-canvas-scaffold:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install unified engine
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Generate Motion Canvas project
+        working-directory: unified-engine
+        run: npm run scaffold -- examples/arabic-short.json ../generated/ci-smoke
+      - name: Install generated project
+        working-directory: generated/ci-smoke
+        run: npm install --no-audit --no-fund
+      - name: Build generated project
+        working-directory: generated/ci-smoke
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-canvas-project
+          path: generated/ci-smoke
+          if-no-files-found: error
+
+  motion-canvas-ffmpeg-exporter:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install unified engine
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Generate project with optional GPLv3 exporter
+        working-directory: unified-engine
+        run: npm run scaffold -- examples/arabic-short.json ../generated/ci-ffmpeg --with-ffmpeg-exporter
+      - name: Install generated project and exporter
+        working-directory: generated/ci-ffmpeg
+        run: npm install --no-audit --no-fund
+      - name: Build generated project and exporter integration
+        working-directory: generated/ci-ffmpeg
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-canvas-project-with-ffmpeg-exporter
+          path: generated/ci-ffmpeg
+          if-no-files-found: error
+
+  browser-mp4-render-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          fc-cache -f
+          fc-match "Noto Sans Arabic"
+          fc-match "Noto Naskh Arabic"
+      - name: Install unified engine dependencies
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Install headless Chromium
+        working-directory: unified-engine
+        run: npx playwright install --with-deps chromium
+      - name: Prepare isolated render fixture
+        run: |
+          mkdir -p generated/browser-smoke/assets
+          cp unified-engine/examples/browser-short.json generated/browser-smoke/project.json
+          ffmpeg -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -t 12 -c:a pcm_s16le generated/browser-smoke/assets/voice.wav
+      - name: Render MP4 with Chromium captions and validate with ffprobe
+        working-directory: unified-engine
+        run: npm run render -- ../generated/browser-smoke/project.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-rendered-arabic-mp4-smoke
+          path: |
+            generated/browser-smoke/out/browser-short-001.mp4
+            generated/browser-smoke/out/browser-short-001.srt
+            generated/browser-smoke/out/browser-short-001.report.json
+          if-no-files-found: error
+
+  production-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            unified-engine
+            projects
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Detect production projects
+        id: detect
+        run: |
+          if find projects -type f -name project.json -print -quit 2>/dev/null | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install FFmpeg and Arabic fonts
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          fc-cache -f
+          fc-match "Noto Sans Arabic"
+      - name: Install engine dependencies
+        if: steps.detect.outputs.found == 'true'
+        working-directory: unified-engine
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        if: steps.detect.outputs.found == 'true'
+        working-directory: unified-engine
+        run: npx playwright install --with-deps chromium
+      - name: Prepare Arabic neural voice generator
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          python3 -m venv unified-engine/.venv-tts
+          unified-engine/.venv-tts/bin/pip install --disable-pip-version-check edge-tts
+
+      - name: Generate cue-synchronized narration when requested
+        if: steps.detect.outputs.found == 'true'
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find projects -type f -name project.json | sort)
+          for file in "${files[@]}"; do
+            if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1], encoding="utf-8"))["narration"].get("generateVoice", False) else 1)' "$file"; then
+              echo "Generating Arabic narration for $file"
+              unified-engine/.venv-tts/bin/python unified-engine/scripts/generate_voice.py "$file"
+            fi
+          done
+
+      - name: Render all production projects
+        if: steps.detect.outputs.found == 'true'
+        working-directory: unified-engine
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find ../projects -type f -name project.json | sort)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "No production project JSON files found."
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            echo "Rendering $file"
+            npm run render -- "$file"
+          done
+      - uses: actions/upload-artifact@v4
+        if: steps.detect.outputs.found == 'true'
+        with:
+          name: production-videos-${{ github.run_number }}
+          path: projects/**/out/*
+          if-no-files-found: error
+          retention-days: 30

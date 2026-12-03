@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "episode-001-ram-monitor",
+  "title": "كيف تبني تطبيق أندرويد لمراقبة الرام باستخدام الذكاء الاصطناعي",
+  "language": "ar",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "narration": {
+    "audioFile": "assets/voice.wav",
+    "durationMs": 1000,
+    "generateVoice": true,
+    "voice": "ar-SA-HamedNeural",
+    "pauseBetweenCuesMs": 220
+  },
+  "cues": [
+    {
+      "id": "hook",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "هل يمكن أن تبني تطبيق أندرويد يراقب استهلاك الرام باستخدام الذكاء الاصطناعي حتى لو لم تكن مبرمجا"
+    },
+    {
+      "id": "idea",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "الفكرة تبدأ بوصف بسيط نريد تطبيقا يعرض ذاكرة الهاتف المستخدمة والمتاحة ويحدث الأرقام باستمرار"
+    },
+    {
+      "id": "design",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "بعدها نطلب من الذكاء الاصطناعي تصميم شاشة واضحة فيها مؤشر دائري ونسبة الاستخدام وبطاقة للمعلومات الأساسية"
+    },
+    {
+      "id": "api",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "في أندرويد يمكن استخدام واجهة النظام ActivityManager للحصول على معلومات الذاكرة العامة مثل إجمالي الرام والذاكرة المتاحة"
+    },
+    {
+      "id": "live",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "ثم نضيف تحديثا دوريا ورسوما بسيطة توضح تغير الاستهلاك مع الوقت دون استنزاف البطارية"
+    },
+    {
+      "id": "limit",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "لكن هناك قيد مهم لا يستطيع التطبيق الحديث قراءة كل تفاصيل ذاكرة التطبيقات الأخرى بحرية بسبب قيود الخصوصية والأمان في أندرويد"
+    },
+    {
+      "id": "build",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "لذلك نلتزم بواجهات النظام المسموح بها ونطلب من الذكاء الاصطناعي كتابة الواجهة والكود ثم نشرح له الأخطاء حتى يصلحها"
+    },
+    {
+      "id": "test",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "بعد البناء نجرب التطبيق على أكثر من جهاز ونتأكد من دقة الأرقام وسلاسة التحديث وأنه لا يستهلك موارد أكثر مما يراقب"
+    },
+    {
+      "id": "outro",
+      "startMs": 0,
+      "endMs": 1000,
+      "text": "الذكاء الاصطناعي لا يلغي الاختبار ولا يحول الفكرة إلى تطبيق كامل بضغطة واحدة لكنه يجعل تحويل فكرتك إلى مشروع حقيقي أسهل وأسرع"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "تطبيق يراقب الرام",
+      "cueIds": [
+        "hook"
+      ],
+      "visual": "title",
+      "renderer": "browser"
+    },
+    {
+      "id": "idea",
+      "title": "من الفكرة إلى المواصفات",
+      "cueIds": [
+        "idea"
+      ],
+      "visual": "diagram",
+      "renderer": "browser"
+    },
+    {
+      "id": "design",
+      "title": "تصميم لوحة المراقبة",
+      "cueIds": [
+        "design"
+      ],
+      "visual": "comparison",
+      "renderer": "browser"
+    },
+    {
+      "id": "api",
+      "title": "قراءة ذاكرة الهاتف",
+      "cueIds": [
+        "api"
+      ],
+      "visual": "stat",
+      "renderer": "browser"
+    },
+    {
+      "id": "live",
+      "title": "مراقبة مباشرة",
+      "cueIds": [
+        "live"
+      ],
+      "visual": "timeline",
+      "renderer": "browser"
+    },
+    {
+      "id": "limit",
+      "title": "قيود أندرويد",
+      "cueIds": [
+        "limit"
+      ],
+      "visual": "comparison",
+      "renderer": "browser"
+    },
+    {
+      "id": "build",
+      "title": "كتابة الكود بالذكاء الاصطناعي",
+      "cueIds": [
+        "build"
+      ],
+      "visual": "diagram",
+      "renderer": "browser"
+    },
+    {
+      "id": "test",
+      "title": "اختبار التطبيق",
+      "cueIds": [
+        "test"
+      ],
+      "visual": "stat",
+      "renderer": "browser"
+    },
+    {
+      "id": "outro",
+      "title": "الفكرة أصبحت مشروعا",
+      "cueIds": [
+        "outro"
+      ],
+      "visual": "outro",
+      "renderer": "browser"
+    }
+  ],
+  "output": {
+    "file": "out/episode-001-ram-monitor.mp4"
+  }
+}
